@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="vi" class="dark">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>V-Lab AI Hub 2026 – Phòng Thí Nghiệm Vật Lý & Hóa Học THPT (10-11-12) & AI Vision</title>
+  <title>V-Lab 2026 – Phòng Thí Nghiệm Vật Lý &amp; Hóa Học THPT (10-11-12)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-            mono: ['"Roboto Mono"', 'Inter', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             navy: {
@@ -31,20 +31,53 @@
     }
   </script>
   <style>
+    /* =====================================================================
+       V-LAB 2026 – GIAO DIỆN SÁNG MINH HỌA HỌC ĐƯỜNG (LUMINOUS TEXTBOOK)
+       Giữ nguyên 100% toàn bộ 22 phân hệ, bài học & mã nguồn gốc bên trong
+       ===================================================================== */
+    :root {
+      --bg-page: #EEF4FA;
+      --bg-sidebar: #F6F9FD;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F3F7FC;
+      --border-soft: #DCE6F2;
+      --border-med: #CBD7E6;
+      --ink-900: #0F172A;
+      --ink-700: #334155;
+      --ink-500: #64748B;
+      --blue-600: #2563EB;
+      --blue-700: #1D4ED8;
+    }
+
+    html { scroll-behavior: smooth; }
+
     body {
-      background-color: #0b1120;
-      color: #f1f5f9;
-      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-page) !important;
+      background-image:
+        radial-gradient(at 12% 8%, rgba(219, 238, 255, 0.75) 0px, transparent 48%),
+        radial-gradient(at 92% 6%, rgba(254, 243, 199, 0.50) 0px, transparent 42%),
+        radial-gradient(at 80% 95%, rgba(209, 250, 229, 0.45) 0px, transparent 50%) !important;
+      background-attachment: fixed !important;
+      color: var(--ink-900) !important;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif !important;
       overflow-x: hidden;
     }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #0b1120; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+    }
+
+    /* Thanh cuộn sáng gọn */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #E9F0F8; }
+    ::-webkit-scrollbar-thumb { background: #BDCCE0; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #93ACC8; }
+
+    /* Thanh trượt (Range Slider) chuẩn xanh dương sáng */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: #1e293b;
+      background: #D5E2F1 !important;
       height: 6px;
       border-radius: 9999px;
       outline: none;
@@ -52,28 +85,342 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 15px;
-      height: 15px;
+      width: 17px;
+      height: 17px;
       border-radius: 50%;
-      background: #06b6d4;
+      background: #2563EB;
       cursor: pointer;
-      border: 2px solid #cffafe;
-      box-shadow: 0 0 8px rgba(6, 182, 212, 0.6);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
+      transition: transform 0.12s ease;
     }
-    .glass-card {
-      background: rgba(17, 26, 46, 0.78);
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+
+    /* Sidebar trái toàn chiều cao */
+    #sidebar {
+      background: var(--bg-sidebar) !important;
+      border-right: 1px solid var(--border-soft) !important;
+    }
+
+    /* Thẻ thương hiệu chuyển sắc Xanh Ngọc – Xanh Lam ở đầu Sidebar */
+    .vlab-brand-card {
+      background: linear-gradient(135deg, #1E7E8C 0%, #1C64B8 100%) !important;
+      box-shadow: 0 10px 24px -8px rgba(28, 100, 184, 0.42);
+      color: #FFFFFF !important;
+    }
+    .vlab-brand-card,
+    .vlab-brand-card * {
+      color: #FFFFFF !important;
+    }
+    .vlab-brand-badge {
+      background: #FBBF24 !important;
+      color: #78350F !important;
+      font-weight: 800;
+    }
+    #sidebar .vlab-brand-card #nav-progress-txt {
+      color: #E0F2FE !important;
+    }
+
+    /* Topbar sạch sẽ phía trên khu vực làm việc (không bao giờ che khuất nội dung) */
+    #app-topbar {
+      background: rgba(255, 255, 255, 0.90) !important;
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.65);
+      border-bottom: 1px solid var(--border-soft) !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
+
+    /* Banner tiêu đề Hero Card ở đầu workspace */
+    #vlab-hero-card {
+      background: linear-gradient(105deg, #FFFFFF 0%, #F7FBFF 62%, #FFFDF5 100%) !important;
+      border: 1px solid var(--border-soft) !important;
+      box-shadow: 0 6px 22px -6px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+
+    /* Thẻ nội dung chính (Glass Card -> White Card nổi khối mịn) */
+    .glass-card {
+      background: var(--bg-card) !important;
+      backdrop-filter: none !important;
+      border: 1px solid var(--border-soft) !important;
+      box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.03) !important;
+    }
+
+    /* Mục điều hướng Sidebar */
     .nav-item {
       transition: all 0.15s ease;
+      color: #334155 !important;
+      border-radius: 0.75rem !important;
+    }
+    .nav-item:hover,
+    .hover\:bg-navy-800:hover {
+      background: #E8F1FA !important;
+      color: #0F172A !important;
     }
     .nav-item-active {
-      background: linear-gradient(90deg, rgba(6, 182, 212, 0.2), rgba(16, 185, 129, 0.08));
-      border-color: rgba(6, 182, 212, 0.55) !important;
-      color: #22d3ee !important;
-      box-shadow: inset 3px 0 0 #06b6d4;
+      background: #E4F0FE !important;
+      border-color: #BDD7FC !important;
+      color: #1D4ED8 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.08) !important;
     }
+    /* Chấm xanh lá đã xem bên phải menu giống mẫu */
+    #sidebar .nav-check {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #10B981 !important;
+      color: transparent !important;
+      font-size: 0 !important;
+      overflow: hidden;
+    }
+    #sidebar .nav-check.hidden { display: none !important; }
+
+    /* Chuyển các khối nền tối gốc sang nền sáng dịu */
+    [class*="bg-navy-950"],
+    [class*="bg-navy-900"],
+    [class*="bg-navy-800"] {
+      background-color: var(--bg-soft) !important;
+    }
+
+    /* Khung chứa Canvas mô phỏng */
+    [class*="bg-navy-950"]:has(> canvas) {
+      background-color: #F8FBFF !important;
+      border: 1px solid #D4E1F0 !important;
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.04) !important;
+    }
+    /* Phòng tối chuẩn quang học cho thí nghiệm giao thoa / quang điện / laser */
+    div:has(> #cv-yg),
+    div:has(> #cv-mc-opt),
+    div:has(> #cv-mc-fringe),
+    div:has(> #cv-pe) {
+      background-color: #162235 !important;
+      border: 1px solid #2A3B55 !important;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.25) !important;
+    }
+    /* Studio 3D sáng mịn */
+    #mol3d-wrap {
+      background: radial-gradient(circle at 50% 42%, #F0F7FF 0%, #D9E8F7 100%) !important;
+      border: 1px solid #CBDCEE !important;
+      box-shadow: inset 0 2px 12px rgba(29, 78, 216, 0.07) !important;
+    }
+    #mol3d-wrap [class*="bg-navy-950"] {
+      background-color: rgba(255, 255, 255, 0.94) !important;
+      border-color: #CBDCEE !important;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
+    }
+
+    /* 4–5 Ô THÔNG SỐ KPI PASTEL CÓ VIỀN TRÁI ĐẬM MÀU (GIỐNG ẢNH MẪU) */
+    .tab-panel .grid > .glass-card.text-center,
+    .tab-panel .grid > [class*="bg-navy-900"].text-center {
+      text-align: left !important;
+      padding: 0.7rem 0.85rem !important;
+      border-radius: 0.9rem !important;
+      border-left-width: 4px !important;
+      box-shadow: 0 3px 10px -4px rgba(15, 23, 42, 0.07) !important;
+    }
+    .tab-panel .grid > .text-center:nth-child(5n+1) {
+      background: linear-gradient(135deg, #EFF6FF 0%, #F7FAFF 100%) !important;
+      border-color: #C7DFFD !important;
+      border-left-color: #2563EB !important;
+    }
+    .tab-panel .grid > .text-center:nth-child(5n+2) {
+      background: linear-gradient(135deg, #ECFDF5 0%, #F5FDF9 100%) !important;
+      border-color: #B4EED5 !important;
+      border-left-color: #059669 !important;
+    }
+    .tab-panel .grid > .text-center:nth-child(5n+3) {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFDF5 100%) !important;
+      border-color: #FDE49B !important;
+      border-left-color: #D97706 !important;
+    }
+    .tab-panel .grid > .text-center:nth-child(5n+4) {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFF7F8 100%) !important;
+      border-color: #FECDD3 !important;
+      border-left-color: #E11D48 !important;
+    }
+    .tab-panel .grid > .text-center:nth-child(5n+5) {
+      background: linear-gradient(135deg, #F5F3FF 0%, #FAF8FF 100%) !important;
+      border-color: #DDD6FE !important;
+      border-left-color: #7C3AED !important;
+    }
+
+    /* Ô nhập liệu */
+    input[type="text"],
+    input[type="number"] {
+      background-color: #FFFFFF !important;
+      color: #0F172A !important;
+      border-color: #CBD7E6 !important;
+    }
+    input[type="text"]::placeholder,
+    input[type="number"]::placeholder {
+      color: #64748B !important;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      border-color: #2563EB !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+    }
+
+    /* Viền & đường phân tách */
+    [class*="border-slate-800"],
+    [class*="border-slate-700"] {
+      border-color: var(--border-soft) !important;
+    }
+    [class*="divide-slate-800"] > :not([hidden]) ~ :not([hidden]) {
+      border-color: #E2EAF4 !important;
+    }
+
+    /* Bảng số liệu tự động sạch sẽ */
+    table thead {
+      background-color: #EDF3FA !important;
+      color: #334155 !important;
+    }
+    table tbody tr:hover {
+      background-color: #F7FAFF !important;
+    }
+
+    /* Nút phụ trắng viền nhẹ */
+    .bg-slate-800,
+    [class*="bg-slate-800/"] {
+      background-color: #FFFFFF !important;
+      color: #334155 !important;
+      border-color: #CBD7E6 !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .bg-slate-800:hover,
+    [class*="bg-slate-800/"]:hover,
+    .hover\:bg-slate-700:hover,
+    .hover\:bg-slate-800:hover {
+      background-color: #EEF4FB !important;
+      color: #0F172A !important;
+    }
+
+    /* Thanh tiến độ & năng lượng */
+    .h-1\.5.bg-slate-800,
+    .h-2.bg-slate-800 {
+      background-color: #DCE6F2 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .h-full.bg-cyan-400    { background-color: #2563EB !important; }
+    .h-full.bg-amber-400   { background-color: #F59E0B !important; }
+    .h-full.bg-emerald-400 { background-color: #10B981 !important; }
+
+    /* Nút hành động chính xanh lam rực rỡ (giống nút "Thả vật" trong ảnh) */
+    .bg-gradient-to-r.from-cyan-500.to-emerald-500,
+    .bg-gradient-to-r.from-emerald-500.to-cyan-500 {
+      background-image: linear-gradient(135deg, #2563EB, #1D4ED8) !important;
+      color: #FFFFFF !important;
+      border-radius: 0.7rem !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28) !important;
+    }
+    .bg-gradient-to-r.from-violet-500.via-cyan-500.to-emerald-500,
+    .bg-gradient-to-r.from-violet-500.to-cyan-500 {
+      background-image: linear-gradient(135deg, #2563EB, #0284C7) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26) !important;
+    }
+    .bg-gradient-to-r.from-teal-500.to-emerald-500,
+    .bg-gradient-to-r.from-teal-500.to-cyan-500 {
+      background-image: linear-gradient(135deg, #0D9488, #059669) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.26) !important;
+    }
+    .bg-gradient-to-r.from-amber-500.to-cyan-500,
+    .bg-gradient-to-r.from-amber-500.to-rose-500,
+    .bg-gradient-to-r.from-rose-500.to-amber-500 {
+      background-image: linear-gradient(135deg, #EA580C, #E11D48) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.26) !important;
+    }
+
+    /* Nút preset & nhãn pastel mềm mịn */
+    [class*="bg-cyan-500/"]    { background-color: #E0F2FE !important; border-color: #93C5FD !important; }
+    [class*="bg-sky-500/"]     { background-color: #E0F2FE !important; border-color: #93C5FD !important; }
+    [class*="bg-emerald-500/"] { background-color: #D1FAE5 !important; border-color: #6EE7B7 !important; }
+    [class*="bg-teal-500/"]    { background-color: #CCFBF1 !important; border-color: #5EEAD4 !important; }
+    [class*="bg-amber-500/"]   { background-color: #FEF3C7 !important; border-color: #FCD34D !important; }
+    [class*="bg-violet-500/"]  { background-color: #EDE9FE !important; border-color: #C4B5FD !important; }
+    [class*="bg-fuchsia-500/"] { background-color: #FAE8FF !important; border-color: #F0ABFC !important; }
+    [class*="bg-rose-500/"],
+    [class*="bg-red-500/"]     { background-color: #FFE4E6 !important; border-color: #FDA4AF !important; }
+
+    /* 5 khối kiến thức pastel theo màu học thuật */
+    #curr-sec-p1, #chem-sec-p1 { background: #F0F9FF !important; border-left: 4px solid #0284C7 !important; }
+    #curr-sec-p2, #chem-sec-p2 { background: #EFF6FF !important; border-left: 4px solid #2563EB !important; }
+    #curr-sec-p3, #chem-sec-p3 { background: #ECFDF5 !important; border-left: 4px solid #059669 !important; }
+    #curr-sec-p4, #chem-sec-p4 { background: #FFFBEB !important; border-left: 4px solid #D97706 !important; }
+    #curr-sec-p5, #chem-sec-p5 { background: #F5F3FF !important; border-left: 4px solid #7C3AED !important; }
+
+    /* Độ tương phản chữ chuẩn sách giáo khoa */
+    .text-white     { color: #0F172A !important; }
+    .text-slate-100 { color: #0F172A !important; }
+    .text-slate-200 { color: #1E293B !important; }
+    .text-slate-300 { color: #334155 !important; }
+    .text-slate-400 { color: #475569 !important; }
+    .text-slate-500 { color: #64748B !important; }
+
+    .text-cyan-400, .text-cyan-300, .text-cyan-200, .text-cyan-100          { color: #1D4ED8 !important; }
+    .text-sky-400, .text-sky-300, .text-sky-200, .text-sky-100              { color: #0369A1 !important; }
+    .text-emerald-400, .text-emerald-300, .text-emerald-200                 { color: #047857 !important; }
+    .text-teal-400, .text-teal-300, .text-teal-200, .text-teal-100          { color: #0F766E !important; }
+    .text-amber-400, .text-amber-300, .text-amber-200, .text-amber-100      { color: #B45309 !important; }
+    .text-violet-400, .text-violet-300, .text-violet-200                    { color: #6D28D9 !important; }
+    .text-fuchsia-400, .text-fuchsia-300, .text-fuchsia-200                 { color: #A21CAF !important; }
+    .text-rose-400, .text-rose-300, .text-rose-200, .text-rose-100          { color: #BE123C !important; }
+
+    /* Giữ chữ trắng trên nút gradient đậm, brand card, YouTube overlay & thanh in PDF */
+    .bg-gradient-to-r,
+    .bg-gradient-to-r *,
+    .vlab-brand-card,
+    .vlab-brand-card .text-white,
+    #yt-poster-overlay,
+    #yt-poster-overlay *,
+    #ai-report-printable .no-print,
+    #ai-report-printable .no-print span,
+    #ai-report-printable .no-print .bg-slate-700 {
+      color: #FFFFFF !important;
+    }
+    .vlab-brand-badge,
+    .vlab-brand-card .vlab-brand-badge {
+      color: #78350F !important;
+    }
+    #ai-report-printable .no-print .bg-emerald-500 {
+      background-color: #10B981 !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Ngăn kéo Góc Giải thích & Hướng dẫn (AI Tutor Drawer) */
+    #ai-tutor-drawer {
+      background: #FFFFFF !important;
+      border-left: 1px solid var(--border-soft) !important;
+    }
+    #ai-tutor-drawer > div:first-child {
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFFBEB 100%) !important;
+      border-bottom-color: var(--border-soft) !important;
+    }
+    #ai-tutor-drawer .from-violet-500.to-cyan-400 {
+      background-image: linear-gradient(135deg, #1E7E8C, #1C64B8) !important;
+      color: #FFFFFF !important;
+    }
+    #ai-tutor-drawer .from-violet-500.to-cyan-400 svg { color: #FFFFFF !important; }
+
+    /* Thanh lệnh giọng nói, Callout & Toast */
+    #voice-cmd-bar,
+    #ai-callout {
+      background: rgba(255, 255, 255, 0.97) !important;
+      border-color: #93C5FD !important;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14) !important;
+    }
+    #toast-container > div {
+      background: #FFFFFF !important;
+      color: #0F172A !important;
+      border: 1px solid #CBD7E6 !important;
+      border-left: 4px solid #2563EB !important;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12) !important;
+    }
+
+    /* Giữ nguyên các hiệu ứng & công thức gốc */
     .pulse-dot { animation: pulseGlow 1.5s infinite; }
     @keyframes pulseGlow {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -103,6 +450,7 @@
       padding-top: 1px;
     }
     @media print {
+      body { background: #ffffff !important; }
       body > *:not(#ai-report-modal) { display: none !important; }
       #ai-report-modal {
         position: static !important;
@@ -119,75 +467,208 @@
       .no-print { display: none !important; }
     }
   </style>
+  <script>
+    // =========================================================================
+    // ĐỒNG BỘ MÀU CANVAS MINH HỌA SÁNG (BẦU TRỜI, MÂY, BÃI CỎ & GIẤY ĐỒ THỊ)
+    // Giữ nguyên 100% thuật toán vật lý & hóa học gốc bên trong
+    // =========================================================================
+    (function () {
+      const DARK_OPTICS_IDS = new Set(['cv-yg', 'cv-mc-opt', 'cv-mc-fringe', 'cv-pe']);
+      const SKY_STAGE_IDS = new Set(['cv-ff', 'cv-pj', 'cv-ch']);
+
+      const LIGHT_COLOR_MAP = {
+        '#e2e8f0': '#0F172A',
+        '#cbd5e1': '#475569',
+        '#94a3b8': '#475569',
+        '#64748b': '#64748B',
+        '#475569': '#64748B',
+        '#334155': '#64748B',
+        '#22d3ee': '#0284C7',
+        '#38bdf8': '#2563EB',
+        '#06b6d4': '#0284C7',
+        '#2dd4bf': '#0D9488',
+        '#10b981': '#059669',
+        '#facc15': '#D97706',
+        '#fde047': '#CA8A04',
+        '#fde68a': '#EA580C',
+        '#f59e0b': '#D97706',
+        '#fb7185': '#E11D48',
+        '#ef4444': '#DC2626',
+        '#a78bfa': '#7C3AED',
+        '#0f172a': '#E6F0FA',
+        '#1e293b': '#CBD7E6',
+        'rgba(51,65,85,0.4)': 'rgba(148,163,184,0.32)',
+        'rgba(51,65,85,0.35)': 'rgba(148,163,184,0.30)',
+        'rgba(148,163,184,0.45)': 'rgba(100,116,139,0.50)',
+        'rgba(148,163,184,0.18)': 'rgba(100,116,139,0.35)',
+        'rgba(148,163,184,0.22)': 'rgba(100,116,139,0.35)',
+        'rgba(226,232,240,0.2)': 'rgba(148,163,184,0.22)',
+        'rgba(56,189,248,0.35)': 'rgba(37,99,235,0.38)',
+        'rgba(56,189,248,0.5)': 'rgba(37,99,235,0.52)',
+        'rgba(34,211,238,0.45)': 'rgba(37,99,235,0.45)'
+      };
+
+      const proto = CanvasRenderingContext2D.prototype;
+      const fillDesc = Object.getOwnPropertyDescriptor(proto, 'fillStyle');
+      const strokeDesc = Object.getOwnPropertyDescriptor(proto, 'strokeStyle');
+      const origFillRect = proto.fillRect;
+
+      function isDarkOptics(ctx) {
+        return ctx.canvas && DARK_OPTICS_IDS.has(ctx.canvas.id);
+      }
+
+      function drawCloud(ctx, cx, cy, scale) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, 20 * scale, 0, Math.PI * 2);
+        ctx.arc(cx + 18 * scale, cy - 5 * scale, 22 * scale, 0, Math.PI * 2);
+        ctx.arc(cx + 38 * scale, cy + 2 * scale, 16 * scale, 0, Math.PI * 2);
+        ctx.arc(cx - 16 * scale, cy + 4 * scale, 14 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (fillDesc && fillDesc.set) {
+        Object.defineProperty(proto, 'fillStyle', {
+          get() { return fillDesc.get.call(this); },
+          set(val) {
+            this.__rawFill = val;
+            if (typeof val === 'string') {
+              const low = val.trim().toLowerCase();
+              if (isDarkOptics(this)) {
+                fillDesc.set.call(this, low === '#060a14' ? '#162235' : val);
+                return;
+              }
+              if (low === '#060a14') {
+                fillDesc.set.call(this, '#0F172A');
+                return;
+              }
+              if (this.canvas && this.canvas.id === 'cv-ff' && low === '#0f172a') {
+                // Dải cỏ xanh tươi ở đáy tháp rơi tự do
+                fillDesc.set.call(this, '#6CC05C');
+                return;
+              }
+              if (LIGHT_COLOR_MAP[low]) {
+                fillDesc.set.call(this, LIGHT_COLOR_MAP[low]);
+                return;
+              }
+            }
+            fillDesc.set.call(this, val);
+          }
+        });
+      }
+
+      if (strokeDesc && strokeDesc.set) {
+        Object.defineProperty(proto, 'strokeStyle', {
+          get() { return strokeDesc.get.call(this); },
+          set(val) {
+            if (typeof val === 'string' && !isDarkOptics(this)) {
+              const low = val.trim().toLowerCase();
+              if (LIGHT_COLOR_MAP[low]) {
+                strokeDesc.set.call(this, LIGHT_COLOR_MAP[low]);
+                return;
+              }
+            }
+            strokeDesc.set.call(this, val);
+          }
+        });
+      }
+
+      proto.fillRect = function (x, y, w, h) {
+        const raw = typeof this.__rawFill === 'string' ? this.__rawFill.trim().toLowerCase() : '';
+        const cv = this.canvas;
+        const rect = cv && cv.parentElement ? cv.parentElement.getBoundingClientRect() : null;
+        const cw = rect ? rect.width : (cv ? cv.width : 0);
+        const ch = rect ? rect.height : (cv ? cv.height : 0);
+        const isFullBg = x === 0 && y === 0 && w >= cw - 4 && h >= ch - 4 && (raw === '#060a14' || (cv && cv.id === 'cv-ai' && raw === '#0f172a'));
+
+        if (isFullBg && !isDarkOptics(this)) {
+          const prevFill = fillDesc.get.call(this);
+          const prevStroke = strokeDesc.get.call(this);
+          const prevLW = this.lineWidth;
+
+          if (cv && SKY_STAGE_IDS.has(cv.id)) {
+            const sky = this.createLinearGradient(0, 0, 0, h);
+            sky.addColorStop(0, '#CBE9FA');
+            sky.addColorStop(0.68, '#EAF6FD');
+            sky.addColorStop(0.92, '#FAF9EA');
+            sky.addColorStop(1, '#F2F7EB');
+            fillDesc.set.call(this, sky);
+            origFillRect.call(this, x, y, w, h);
+
+            fillDesc.set.call(this, 'rgba(255, 255, 255, 0.72)');
+            drawCloud(this, w * 0.24, h * 0.18, 0.95);
+            drawCloud(this, w * 0.78, h * 0.24, 0.85);
+            drawCloud(this, w * 0.56, h * 0.13, 0.65);
+
+            if (cv.id === 'cv-pj' || cv.id === 'cv-ch') {
+              const grass = this.createLinearGradient(0, h - 28, 0, h);
+              grass.addColorStop(0, '#85CC68');
+              grass.addColorStop(1, '#5CAE4E');
+              fillDesc.set.call(this, grass);
+              origFillRect.call(this, 0, h - 28, w, 28);
+            }
+          } else {
+            fillDesc.set.call(this, '#FAFDFE');
+            origFillRect.call(this, x, y, w, h);
+
+            strokeDesc.set.call(this, '#E7EFF8');
+            this.lineWidth = 1;
+            this.beginPath();
+            for (let gx = 24; gx < w; gx += 24) { this.moveTo(gx + 0.5, 0); this.lineTo(gx + 0.5, h); }
+            for (let gy = 24; gy < h; gy += 24) { this.moveTo(0, gy + 0.5); this.lineTo(w, gy + 0.5); }
+            this.stroke();
+          }
+
+          fillDesc.set.call(this, prevFill);
+          strokeDesc.set.call(this, prevStroke);
+          this.lineWidth = prevLW;
+          return;
+        }
+        return origFillRect.call(this, x, y, w, h);
+      };
+    })();
+  </script>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-cyan-500/30 selection:text-cyan-200">
+<body class="min-h-screen flex flex-col selection:bg-blue-500/20 selection:text-blue-900">
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-40 h-14 border-b border-slate-800/80 bg-navy-950/90 backdrop-blur-md px-3 sm:px-5 flex items-center justify-between gap-3">
-    <div class="flex items-center gap-3 min-w-0">
-      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg bg-navy-800 border border-slate-700 text-slate-300 hover:text-white" aria-label="Menu">
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-          <svg class="w-5 h-5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="2.3" fill="currentColor"/>
-            <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(30 12 12)"/>
-            <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(150 12 12)"/>
-            <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(90 12 12)"/>
-          </svg>
+  <!-- App Shell: Full-height Sidebar + Right Workspace Column -->
+  <div class="flex-1 flex relative min-h-screen">
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-30 hidden lg:hidden"></div>
+
+    <!-- Left Sidebar (Toàn chiều cao, thẻ thương hiệu xanh ngọc-lam nổi bật ở đầu) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[264px] border-r overflow-y-auto p-3.5 flex flex-col gap-3 transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
+
+      <!-- Thẻ Thương Hiệu V-Lab 2026 & Tiến Độ Khám Phá -->
+      <div class="vlab-brand-card rounded-2xl p-3.5 space-y-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.5L5.2 17.6A2 2 0 007 20.5h10a2 2 0 001.8-2.9L14 8.5V3"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 15h9"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="font-extrabold text-[17px] leading-tight tracking-tight text-white">V-Lab 2026</div>
+            <div class="text-[11px] font-medium text-sky-100/95 truncate">Vật Lý &amp; Hóa Học THPT</div>
+          </div>
         </div>
-        <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">V-Lab <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">AI Hub</span></span>
-        <span class="hidden xl:inline-flex items-center px-2 py-0.5 text-[10px] font-bold rounded-full bg-violet-500/15 text-violet-300 border border-violet-500/30">Khởi nghiệp 2026</span>
+        <div class="flex items-center justify-between gap-2 text-[11px]">
+          <span class="vlab-brand-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] shadow-sm">★ Khởi nghiệp 2026</span>
+          <span id="nav-progress-txt" class="font-mono font-bold text-[11px] text-sky-100">1/22 (5%)</span>
+        </div>
+        <div class="h-1.5 bg-white/25 rounded-full overflow-hidden">
+          <div id="nav-progress-bar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 5%"></div>
+        </div>
       </div>
-      <span class="hidden sm:inline-block text-slate-700">|</span>
-      <div class="flex items-center gap-2 truncate">
-        <span id="header-grade-badge" class="px-2 py-0.5 text-[11px] font-bold rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 shrink-0">Lớp 10</span>
-        <span id="header-exp-title" class="text-xs sm:text-sm font-semibold text-slate-200 truncate">1. Rơi tự do &amp; Ống Newton</span>
-      </div>
-    </div>
 
-    <div class="flex items-center gap-2 shrink-0">
-      <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-navy-800/90 border border-slate-700/80 text-xs">
-        <span class="text-slate-400 font-medium">Công thức cốt lõi:</span>
-        <span id="header-formula" class="font-mono font-bold text-emerald-400">s = ½gt² • v = gt</span>
-      </div>
-      <button id="btn-voice-ctrl" onclick="toggleVoiceControl()" title="Điều khiển phòng thí nghiệm bằng giọng nói tiếng Việt" class="px-2.5 py-1.5 rounded-full bg-navy-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs flex items-center gap-1.5 transition-all">
-        <span id="voice-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-        <span id="voice-lbl">🎙️ Giọng nói</span>
-      </button>
-      <button onclick="toggleAITutor(true)" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-violet-500 via-cyan-500 to-emerald-500 hover:brightness-110 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/25 flex items-center gap-1.5 transition-all">
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
-        <span>AI Phân tích</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- App Shell: Sidebar + Workspace -->
-  <div class="flex-1 flex relative">
-    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/60 z-30 hidden lg:hidden"></div>
-
-    <!-- Left Sidebar (Nâng cấp: Tìm kiếm nhanh, Thu gọn nhóm, Tiến độ khám phá) -->
-    <aside id="sidebar" class="fixed lg:sticky top-14 left-0 z-30 h-[calc(100vh-3.5rem)] w-64 bg-navy-950/95 border-r border-slate-800/80 overflow-y-auto p-3 flex flex-col gap-3 transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
-
-      <!-- Ô TÌM KIẾM NHANH & THANH TIẾN ĐỘ KHÁM PHÁ -->
-      <div class="space-y-2 pb-2.5 border-b border-slate-800/80">
+      <!-- Ô TÌM KIẾM NHANH -->
+      <div class="pb-1">
         <div class="relative">
-          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
-          <input id="nav-search" type="text" placeholder="Tìm nhanh 22 phân hệ..." oninput="navFilterSidebar()" class="w-full bg-navy-900 border border-slate-700/90 focus:border-cyan-500 rounded-xl pl-8 pr-7 py-1.5 text-xs text-white placeholder-slate-500 outline-none transition" />
-          <button id="nav-search-clear" onclick="navClearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-bold px-1" title="Xóa tìm kiếm">✕</button>
-        </div>
-        <div class="px-1 space-y-1">
-          <div class="flex items-center justify-between text-[10px]">
-            <span class="text-slate-400 font-medium">Tiến độ khám phá Lab</span>
-            <span id="nav-progress-txt" class="font-mono font-bold text-cyan-400">1/22 (5%)</span>
-          </div>
-          <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
-            <div id="nav-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all duration-300" style="width: 5%"></div>
-          </div>
+          <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+          <input id="nav-search" type="text" placeholder="Tìm thí nghiệm, lý thuyết..." oninput="navFilterSidebar()" class="w-full bg-white border border-slate-200 focus:border-blue-500 rounded-xl pl-8 pr-7 py-2 text-xs text-slate-800 placeholder-slate-400 outline-none transition shadow-sm" />
+          <button id="nav-search-clear" onclick="navClearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-800 text-xs font-bold px-1" title="Xóa tìm kiếm">✕</button>
         </div>
       </div>
 
@@ -393,8 +874,55 @@
       </div>
     </aside>
 
-    <!-- Main Workspace -->
-    <main class="flex-1 min-w-0 p-3 sm:p-4 lg:p-5 overflow-x-hidden">
+    <!-- Right Workspace Column (Topbar + Hero Card + 22 Phân Hệ Gốc) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Clean Top Header Bar (Không bao giờ che khuất nội dung bên dưới) -->
+      <header id="app-topbar" class="sticky top-0 z-30 h-14 px-3 sm:px-6 flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 shadow-sm" aria-label="Menu">
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div class="flex items-center gap-1.5 text-xs sm:text-[13px] truncate">
+            <span id="header-grade-badge" class="font-semibold text-slate-500 shrink-0">Lớp 10</span>
+            <span class="text-slate-300">/</span>
+            <span id="header-exp-title" class="font-bold text-slate-800 truncate">1. Rơi tự do &amp; Ống Newton</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-voice-ctrl" onclick="toggleVoiceControl()" title="Điều khiển phòng thí nghiệm bằng giọng nói tiếng Việt" class="px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-xs flex items-center gap-1.5 transition-all">
+            <span id="voice-dot" class="w-2 h-2 rounded-full bg-blue-500"></span>
+            <span id="voice-lbl">🎙️ Giọng nói</span>
+          </button>
+          <button onclick="vlabOpenQuickReport()" title="Xem trước &amp; In Phiếu Báo cáo Thực hành A4" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs transition-all shadow-sm">
+            <span>📄 Phiếu Báo cáo A4</span>
+          </button>
+          <button onclick="vlabExportQuickCSV()" title="Xuất bảng số liệu CSV" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs transition-all shadow-sm">
+            <span>⬇ Xuất CSV</span>
+          </button>
+          <button onclick="toggleAITutor(true)" class="px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200/80 text-amber-900 border border-amber-300 font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm">
+            <span>📖</span>
+            <span>Góc Giải thích &amp; Hướng dẫn</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 min-w-0 p-3.5 sm:p-5 lg:p-6 space-y-4 overflow-x-hidden">
+
+        <!-- Dynamic Hero Banner Card (Luôn hiển thị trọn vẹn, không bao giờ bị khuyết chữ) -->
+        <div id="vlab-hero-card" class="rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <h1 id="vlab-hero-title" class="text-lg sm:text-xl font-extrabold uppercase tracking-tight text-blue-700 leading-snug">1. RƠI TỰ DO &amp; ỐNG NEWTON</h1>
+            <p id="vlab-hero-desc" class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">Quan sát bi thép và lông vũ rơi trong các môi trường hành tinh và ống chân không Newton.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200/90 text-xs sm:text-[13px] font-mono font-bold text-slate-800 shadow-inner">
+              <span id="header-formula">s = ½gt² • v = gt</span>
+            </div>
+          </div>
+        </div>
 
       <!-- ======================================================= -->
       <!-- 1. RƠI TỰ DO (LỚP 10) – BẢN NÂNG CẤP PRO                -->
@@ -1921,9 +2449,9 @@
         </div>
       </section>
 
-    </main>
+      </main>
+    </div>
   </div>
-
   <!-- Voice Quick Command Floating Bar -->
   <div id="voice-cmd-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-navy-950/95 border border-cyan-500/50 shadow-2xl backdrop-blur-md flex flex-wrap items-center justify-center gap-2 text-xs max-w-[95vw]">
     <span class="flex items-center gap-1.5 text-cyan-300 font-bold"><span class="w-2 h-2 rounded-full bg-rose-500 pulse-dot"></span><span id="voice-transcript">Đang nghe lệnh tiếng Việt...</span></span>
@@ -6463,6 +6991,102 @@
     });
 
     window.addEventListener('load', initApp);
+
+    // =========================================================================
+    // ĐỒNG BỘ HERO BANNER & NÚT BÁO CÁO A4 / CSV TRÊN TOPBAR (KHÔNG ĐỔI LOGIC GỐC)
+    // =========================================================================
+    const VLAB_HERO_DESCS = {
+      curriculum:        'Hệ thống đầy đủ 27 bài học Vật lí THPT (10 – 11 – 12) với kiến thức 5 phần, thí nghiệm minh họa và trắc nghiệm nhanh.',
+      freefall:          'Quan sát bi thép và lông vũ rơi trong các môi trường hành tinh và ống chân không Newton.',
+      projectile:        'Khảo sát quỹ đạo parabol, tầm bay xa cực đại và so sánh các góc ném phụ nhau trong chuyển động ném xiên & ném ngang.',
+      collision:         'Thử nghiệm va chạm đàn hồi, va chạm mềm 1D và kiểm chứng định luật bảo toàn động lượng – động năng.',
+      pendulum:          'Khảo sát chu kì dao động điều hòa, chuyển hóa thế năng – động năng và đồ thị li độ góc của con lắc đơn.',
+      young:             'Quan sát hệ vân giao thoa ánh sáng đơn sắc theo bước sóng quang phổ, khoảng cách khe a và màn D.',
+      ohm:               'Mô phỏng mạch điện kín mắc nối tiếp / song song, cường độ dòng điện, công suất và hiệu suất nguồn.',
+      gas:               'Quan sát chuyển động hỗn loạn của các phân tử khí trong xi-lanh và đường đẳng nhiệt p – V.',
+      faraday:           'Kéo trực tiếp thanh nam châm qua ống dây để quan sát biến thiên từ thông và dòng điện cảm ứng Faraday – Lenz.',
+      decay:             'Mô phỏng phân rã phóng xạ tự phát của các đồng vị và đối chiếu đồ thị thực nghiệm với lý thuyết bán rã.',
+      resonance:         'Khảo sát dao động cưỡng bức có lực cản và hiện tượng cộng hưởng biên độ cực đại khi ω = ω₀.',
+      photoelectric:     'Khảo sát ống quang điện chân không, hiệu điện thế hãm và đặc tuyến Vôn – Ampe theo bước sóng ánh sáng.',
+      michelson:         'Dịch chuyển gương M₂ để quan sát hệ vân giao thoa đồng tâm và đo hiệu quang trình trong giao thoa kế Michelson.',
+      lorentz:           'Phóng các hạt tích điện và đồng vị qua từ trường đều để quan sát bán kính quỹ đạo tròn do lực Lorentz.',
+      aivision:          'Phân tích chuyển động vật lý trực tiếp từ video mẫu, video tải lên hoặc camera và xuất báo cáo thực hành.',
+      'chem-curriculum': 'Hệ thống đầy đủ 18 bài học Hóa học THPT (10 – 11 – 12) kèm phương trình, thí nghiệm minh họa và trắc nghiệm.',
+      'chem-titration':  'Thực hành chuẩn độ dung dịch Acid mạnh / yếu bằng NaOH trên buret và quan sát đường cong pH – V.',
+      'chem-kinetics':   'Khảo sát ảnh hưởng của nhiệt độ, nồng độ và chất xúc tác đến tốc độ phản ứng theo thuyết va chạm hiệu quả.',
+      'chem-electrochem':'Mô phỏng hoạt động của pin điện hóa Galvani, dòng electron, suất điện động chuẩn và vai trò cầu muối.',
+      'chem-3d':         'Xoay 360° quan sát mô hình không gian 3D của 14 phân tử và 16 nguyên tử hóa học bằng Three.js.',
+      challenges:        'Chinh phục 3 nhiệm vụ thực hành Vật lý – Hóa học để tích lũy đủ 9 ★ và điểm kinh nghiệm XP.',
+      'youtube-lab':     'Xem video thí nghiệm thực tế trực tiếp và chuyển nhanh sang phòng mô phỏng tương ứng để kiểm chứng.'
+    };
+
+    function vlabSyncHeroBanner(tab) {
+      const meta = TAB_META[tab];
+      if (!meta) return;
+      const tEl = document.getElementById('vlab-hero-title');
+      const dEl = document.getElementById('vlab-hero-desc');
+      if (tEl) tEl.textContent = meta.title.toUpperCase();
+      if (dEl) dEl.textContent = VLAB_HERO_DESCS[tab] || 'Phòng thí nghiệm mô phỏng trực quan V-Lab 2026.';
+    }
+
+    const _origSelectTab = selectTab;
+    selectTab = function (tab) {
+      _origSelectTab(tab);
+      vlabSyncHeroBanner(tab);
+    };
+
+    function vlabOpenQuickReport() {
+      if (activeTab === 'aivision' && typeof aiOpenReportModal === 'function') {
+        aiOpenReportModal();
+        return;
+      }
+      const { meta, details } = typeof getLiveContext === 'function' ? getLiveContext() : { meta: TAB_META[activeTab], details: '' };
+      const now = new Date().toLocaleString('vi-VN');
+      const body = document.getElementById('ai-report-body');
+      if (body) {
+        body.innerHTML = `
+          <div class="text-center border-b border-slate-300 pb-3 space-y-1">
+            <div class="font-extrabold uppercase text-base text-slate-900">PHIẾU BÁO CÁO THỰC HÀNH PHÒNG THÍ NGHIỆM ẢO</div>
+            <div class="text-slate-600">Hệ thống V-Lab 2026 • ${escapeHTML(meta.grade)} — ${escapeHTML(meta.title)}</div>
+            <div class="text-[11px] text-slate-500">Thời gian ghi nhận: ${now}</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-3 rounded-lg border border-slate-300 bg-slate-50">
+              <div class="font-bold text-slate-800 mb-1">Công thức cốt lõi</div>
+              <div class="font-mono text-sm text-blue-700 font-bold">${escapeHTML(meta.formula)}</div>
+            </div>
+            <div class="p-3 rounded-lg border border-slate-300 bg-slate-50">
+              <div class="font-bold text-slate-800 mb-1">Thông số &amp; kết quả đo trực tiếp</div>
+              <div class="font-mono text-xs text-slate-800">${escapeHTML(details)}</div>
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <div class="font-bold text-slate-800">Mô tả mục tiêu thí nghiệm</div>
+            <p class="text-slate-700">${escapeHTML(VLAB_HERO_DESCS[activeTab] || '')}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-200 grid grid-cols-2 gap-4 text-center text-[11px] text-slate-600">
+            <div><strong>Học sinh thực hiện</strong><br><br>........................................</div>
+            <div><strong>Nhận xét của Giáo viên</strong><br><br>........................................</div>
+          </div>
+        `;
+      }
+      document.getElementById('ai-report-modal')?.classList.remove('hidden');
+    }
+
+    function vlabExportQuickCSV() {
+      if (activeTab === 'freefall' && typeof ffExportCSV === 'function') { ffExportCSV(); return; }
+      if (activeTab === 'aivision' && typeof aiExportCSV === 'function') { aiExportCSV(); return; }
+      const { meta, details } = typeof getLiveContext === 'function' ? getLiveContext() : { meta: TAB_META[activeTab], details: '' };
+      const csv = '\uFEFFPhan he,Lop,Cong thuc,Thong so do\n' +
+        `"${meta.title}","${meta.grade}","${meta.formula}","${String(details).replace(/"/g, '""')}"\n`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      a.download = `VLab_2026_${activeTab}.csv`;
+      a.click();
+      showToast('Đã xuất tệp số liệu thí nghiệm (.csv)!', 'success');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => vlabSyncHeroBanner(activeTab));
   </script>
 </body>
 </html>
