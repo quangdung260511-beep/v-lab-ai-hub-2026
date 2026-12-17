@@ -450,22 +450,34 @@
       line-height: 1.05;
       padding-top: 1px;
     }
+    .report-print-only { display: none; }
+    #ai-report-body table { border-collapse: collapse; width: 100%; }
+    #ai-report-body th, #ai-report-body td { border: 1px solid #cbd5e1; padding: 5px 7px; }
+    #ai-report-body th { background-color: #f1f5f9 !important; color: #0f172a !important; font-weight: 700; }
+    #ai-report-printable .rpt-toolbar-btn { color: #FFFFFF !important; }
+    @page { size: A4 portrait; margin: 11mm; }
     @media print {
-      body { background: #ffffff !important; }
+      body { background: #ffffff !important; background-image: none !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
       body > *:not(#ai-report-modal) { display: none !important; }
       #ai-report-modal {
         position: static !important;
         background: #ffffff !important;
         padding: 0 !important;
+        margin: 0 !important;
         display: block !important;
+        overflow: visible !important;
       }
       #ai-report-printable {
         box-shadow: none !important;
         border: none !important;
+        border-radius: 0 !important;
         max-width: 100% !important;
         margin: 0 !important;
       }
+      #ai-report-body { padding: 0 !important; }
       .no-print { display: none !important; }
+      .report-print-only { display: block !important; }
+      .rpt-avoid-break { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
   <script>
@@ -883,33 +895,35 @@
     <!-- Right Workspace Column (Topbar + Hero Card + 22 Phân Hệ Gốc) -->
     <div class="flex-1 min-w-0 flex flex-col">
 
-      <!-- Clean Top Header Bar (Không bao giờ che khuất nội dung bên dưới) -->
-      <header id="app-topbar" class="sticky top-0 z-30 h-14 px-3 sm:px-6 flex items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 shadow-sm" aria-label="Menu">
+      <!-- Clean Top Header Bar (Tối ưu chuẩn cho cả Mobile & Desktop, không bao giờ đè nút Menu) -->
+      <header id="app-topbar" class="sticky top-0 z-30 h-14 px-2.5 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 shrink-0 w-full max-w-full">
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink-0 md:shrink md:flex-1">
+          <button onclick="toggleSidebar()" class="lg:hidden shrink-0 w-9 h-9 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-slate-900 shadow-sm" aria-label="Menu">
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
-          <div class="flex items-center gap-1.5 text-xs sm:text-[13px] truncate">
+          <div class="hidden md:flex items-center gap-1.5 text-xs sm:text-[13px] min-w-0 truncate">
             <span id="header-grade-badge" class="font-semibold text-slate-500 shrink-0">Lớp 10</span>
             <span class="text-slate-300">/</span>
             <span id="header-exp-title" class="font-bold text-slate-800 truncate">1. Rơi tự do &amp; Ống Newton</span>
           </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="btn-voice-ctrl" onclick="toggleVoiceControl()" title="Điều khiển phòng thí nghiệm bằng giọng nói tiếng Việt" class="px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-xs flex items-center gap-1.5 transition-all">
-            <span id="voice-dot" class="w-2 h-2 rounded-full bg-blue-500"></span>
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+          <button id="btn-voice-ctrl" onclick="toggleVoiceControl()" title="Điều khiển phòng thí nghiệm bằng giọng nói tiếng Việt" class="px-2.5 sm:px-3 py-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-semibold text-[11px] sm:text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all">
+            <span id="voice-dot" class="w-2 h-2 rounded-full bg-blue-500 shrink-0"></span>
             <span id="voice-lbl">🎙️ Giọng nói</span>
           </button>
-          <button onclick="vlabOpenQuickReport()" title="Xem trước &amp; In Phiếu Báo cáo Thực hành A4" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs transition-all shadow-sm">
-            <span>📄 Phiếu Báo cáo A4</span>
+          <button onclick="vlabOpenQuickReport()" title="Xem trước &amp; In Phiếu Báo cáo Thực hành A4" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-[11px] sm:text-xs whitespace-nowrap shrink-0 transition-all shadow-sm">
+            <span>📄</span>
+            <span class="hidden sm:inline">Phiếu Báo cáo A4</span>
           </button>
-          <button onclick="vlabExportQuickCSV()" title="Xuất bảng số liệu CSV" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs transition-all shadow-sm">
+          <button onclick="vlabExportQuickCSV()" title="Xuất bảng số liệu CSV" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs whitespace-nowrap shrink-0 transition-all shadow-sm">
             <span>⬇ Xuất CSV</span>
           </button>
-          <button onclick="toggleAITutor(true)" class="px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200/80 text-amber-900 border border-amber-300 font-bold text-xs flex items-center gap-1.5 transition-all shadow-sm">
+          <button onclick="toggleAITutor(true)" class="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200/80 text-amber-900 border border-amber-300 font-bold text-[11px] sm:text-xs flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-all shadow-sm">
             <span>📖</span>
-            <span>Góc Giải thích &amp; Hướng dẫn</span>
+            <span class="sm:hidden">Giải thích AI</span>
+            <span class="hidden sm:inline">Góc Giải thích &amp; Hướng dẫn</span>
           </button>
         </div>
       </header>
@@ -935,7 +949,7 @@
       <!-- ======================================================= -->
       <section id="tab-freefall" class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-4">
         <div class="xl:col-span-5 flex flex-col gap-3">
-          <div class="grid grid-cols-4 gap-2">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div class="glass-card rounded-xl p-2 text-center"><div class="text-[10px] text-slate-400">Thời gian t</div><div id="ff-t" class="font-mono text-sm font-bold text-cyan-400">0.00 s</div></div>
             <div class="glass-card rounded-xl p-2 text-center"><div class="text-[10px] text-slate-400">Quãng đường s</div><div id="ff-s" class="font-mono text-sm font-bold text-emerald-400">0.00 m</div></div>
             <div class="glass-card rounded-xl p-2 text-center"><div class="text-[10px] text-slate-400">Vận tốc v</div><div id="ff-v" class="font-mono text-sm font-bold text-amber-400">0.00 m/s</div></div>
@@ -4436,30 +4450,105 @@
       </main>
     </div>
   </div>
-  <!-- Voice Quick Command Floating Bar -->
-  <div id="voice-cmd-bar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-navy-950/95 border border-cyan-500/50 shadow-2xl backdrop-blur-md flex flex-wrap items-center justify-center gap-2 text-xs max-w-[95vw]">
-    <span class="flex items-center gap-1.5 text-cyan-300 font-bold"><span class="w-2 h-2 rounded-full bg-rose-500 pulse-dot"></span><span id="voice-transcript">Đang nghe lệnh tiếng Việt...</span></span>
-    <span class="text-slate-600">|</span>
-    <button onclick="processVoiceCommand('thả vật')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-cyan-500/20 text-slate-200 text-[11px]">"Thả vật"</button>
-    <button onclick="processVoiceCommand('mở phân tử 3d')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-fuchsia-500/20 text-slate-200 text-[11px]">"Mở phân tử 3D"</button>
-    <button onclick="processVoiceCommand('mở thử thách')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-amber-500/20 text-slate-200 text-[11px]">"Mở thử thách"</button>
-    <button onclick="processVoiceCommand('giải thích')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-emerald-500/20 text-slate-200 text-[11px]">"Giải thích AI"</button>
-    <button onclick="toggleVoiceControl(false)" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-bold text-[11px]">✕</button>
+  <!-- Voice Quick Command Floating Bar PRO (Điều khiển giọng nói + Lệnh nhanh) -->
+  <div id="voice-cmd-bar" class="hidden fixed bottom-2.5 sm:bottom-3.5 left-1/2 -translate-x-1/2 z-50 w-[min(95vw,780px)] max-h-[82vh] overflow-y-auto rounded-2xl bg-navy-950/95 border border-cyan-500/50 shadow-2xl backdrop-blur-md p-2.5 sm:p-3 space-y-2 text-xs">
+    <!-- Bảng tra cứu câu lệnh mẫu (ẩn mặc định, bật bằng nút ❓) -->
+    <div id="voice-help-panel" class="hidden p-2.5 rounded-xl bg-navy-900 border border-slate-800 text-[11px] text-slate-300 space-y-1.5">
+      <div class="flex items-center justify-between font-bold text-cyan-400">
+        <span>🎙️ Hướng dẫn câu lệnh Giọng nói tiếng Việt (V-Lab 2026 PRO)</span>
+        <button type="button" onclick="toggleVoiceHelp(false)" class="text-slate-400 hover:text-white px-1">✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 leading-snug">
+        <div><strong class="text-slate-200">• Chuyển 22 phân hệ:</strong> "Mở con lắc đơn", "Mở khe Y-âng", "Mở khí lí tưởng", "Mở chuẩn độ", "Mở pin điện hóa", "Mở phân tử 3D", "Mở thử thách"...</div>
+        <div><strong class="text-slate-200">• Điều khiển chạy:</strong> "Thả vật" / "Bắt đầu", "Tạm dừng", "Đặt lại", "Ghi số liệu", "Xuất CSV", "Mở phiếu báo cáo A4".</div>
+        <div><strong class="text-slate-200">• Chỉnh số trực tiếp:</strong> "Độ cao 45", "Góc 30", "Vận tốc 35", "Bước sóng 633", "Nhiệt độ 500", "Mặt Trăng", "Ống Newton chân không".</div>
+        <div><strong class="text-slate-200">• Trợ lý AI &amp; Học tập:</strong> "Giải thích", "Dễ hiểu", "Đố vui", "Công thức", "Nhiệm vụ 4" (phím tắt bật/tắt: <span class="font-mono font-bold">Alt+V</span>).</div>
+      </div>
+    </div>
+
+    <!-- Hàng 1: Trạng thái Micro + Bản ghi trực tiếp + Ô gõ lệnh nhanh + Công cụ -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0 flex-1">
+        <button type="button" id="voice-mic-toggle" onclick="voiceRestartMic()" title="Nhấn để kích hoạt lại Micro" class="w-7 h-7 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center shrink-0">
+          <span id="voice-bar-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500 pulse-dot"></span>
+        </button>
+        <div class="min-w-0 flex-1">
+          <div id="voice-transcript" class="text-cyan-300 font-bold truncate">Đang nghe lệnh tiếng Việt... (Nói "Mở con lắc", "Thả vật", "Độ cao 50"...)</div>
+          <div id="voice-last-action" class="text-[10px] text-slate-400 truncate">Phím tắt: Alt+V • Tự động giữ Micro liên tục</div>
+        </div>
+      </div>
+      <form onsubmit="voiceSubmitText(event)" class="flex items-center gap-1 flex-1 sm:flex-none min-w-[155px]">
+        <input id="voice-cmd-input" type="text" placeholder="Hoặc gõ lệnh (VD: độ cao 45)..." class="w-full sm:w-48 px-2.5 py-1 rounded-lg border border-slate-700 bg-navy-900 text-[11px] outline-none" />
+        <button type="submit" class="px-2 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-bold text-[11px]">Chạy</button>
+      </form>
+      <div class="flex items-center gap-1 shrink-0">
+        <button type="button" id="voice-tts-btn" onclick="toggleVoiceFeedbackTTS()" title="Bật/tắt xác nhận lệnh bằng giọng nói tiếng Việt" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px]">🔊</button>
+        <button type="button" onclick="toggleVoiceHelp()" title="Xem danh sách câu lệnh mẫu" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold">❓ Lệnh</button>
+        <button type="button" onclick="toggleVoiceControl(false)" title="Tắt điều khiển giọng nói" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 font-bold text-[11px]">✕</button>
+      </div>
+    </div>
+
+    <!-- Hàng 2: Chip lệnh nhanh tự động đổi theo thí nghiệm đang mở -->
+    <div id="voice-quick-chips" class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-800/80 text-[11px]"></div>
   </div>
 
   <!-- ========================================================= -->
-  <!-- PRINTABLE LAB REPORT MODAL (XUẤT PHIẾU BÁO CÁO PDF)       -->
+  <!-- PRINTABLE LAB REPORT MODAL PRO (PHIẾU BÁO CÁO A4 + WORD)  -->
   <!-- ========================================================= -->
-  <div id="ai-report-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6">
-    <div id="ai-report-printable" class="max-w-3xl mx-auto bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-300">
-      <div class="no-print flex items-center justify-between px-5 py-3 bg-slate-900 text-white border-b border-slate-700">
-        <span class="font-bold text-sm">Xem trước Phiếu Báo cáo Thực hành (Chuẩn A4)</span>
-        <div class="flex items-center gap-2">
-          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">🖨️ In / Lưu PDF</button>
-          <button onclick="aiCloseReportModal()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-xs font-semibold">Đóng</button>
+  <div id="ai-report-modal" onclick="aiReportBackdropClick(event)" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm overflow-y-auto p-2.5 sm:p-6">
+    <div id="ai-report-printable" class="max-w-4xl mx-auto bg-white text-slate-900 rounded-2xl shadow-2xl overflow-hidden border border-slate-300">
+      <!-- Thanh công cụ trên cùng (Không in ra giấy) -->
+      <div class="no-print sticky top-0 z-10 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-slate-900 text-white border-b border-slate-700">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base">📄</span>
+          <div class="min-w-0">
+            <span class="font-bold text-xs sm:text-sm block truncate">Phiếu Báo cáo Thực hành A4 (V-Lab 2026 PRO)</span>
+            <span class="text-[10px] text-slate-300 block">Tự động chụp ảnh đồ thị, trích bảng số liệu &amp; xuất PDF / Word</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" onclick="vlabRefreshReport()" title="Chụp lại ảnh thí nghiệm & số liệu mới nhất" class="rpt-toolbar-btn px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition">🔄 Cập nhật</button>
+          <button type="button" onclick="vlabCopyReportText()" title="Sao chép tóm tắt báo cáo" class="rpt-toolbar-btn px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-semibold transition">📋 Chép</button>
+          <button type="button" onclick="vlabExportReportWord()" title="Tải xuống tệp Microsoft Word (.doc) để chỉnh sửa thêm" class="rpt-toolbar-btn px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold transition">📝 Tải Word (.doc)</button>
+          <button type="button" onclick="window.print()" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs transition">🖨️ In / Lưu PDF</button>
+          <button type="button" onclick="aiCloseReportModal()" class="rpt-toolbar-btn px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-xs font-bold transition">✕ Đóng</button>
         </div>
       </div>
-      <div id="ai-report-body" class="p-6 sm:p-8 space-y-5 text-xs leading-relaxed"></div>
+
+      <!-- Khung điền Thông tin Học sinh & Tùy chọn hiển thị (Không in ra giấy) -->
+      <div class="no-print px-4 sm:px-6 py-3 bg-slate-100 border-b border-slate-200 space-y-2.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+          <label class="block">
+            <span class="text-[10px] font-bold text-slate-600 uppercase">Họ và tên học sinh</span>
+            <input id="rpt-student-name" type="text" placeholder="VD: Nguyễn Văn An" oninput="vlabSaveReportMeta()" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-900 outline-none">
+          </label>
+          <label class="block">
+            <span class="text-[10px] font-bold text-slate-600 uppercase">Lớp / Nhóm</span>
+            <input id="rpt-student-class" type="text" placeholder="VD: 10A1 – Nhóm 2" oninput="vlabSaveReportMeta()" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-900 outline-none">
+          </label>
+          <label class="block">
+            <span class="text-[10px] font-bold text-slate-600 uppercase">Trường THPT</span>
+            <input id="rpt-school" type="text" placeholder="VD: Trường THPT Chuyên..." oninput="vlabSaveReportMeta()" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-900 outline-none">
+          </label>
+          <label class="block">
+            <span class="text-[10px] font-bold text-slate-600 uppercase">Giáo viên hướng dẫn</span>
+            <input id="rpt-teacher" type="text" placeholder="VD: Cô Trần Thị Bình" oninput="vlabSaveReportMeta()" class="mt-0.5 w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-900 outline-none">
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-slate-700">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="font-bold text-slate-600">Tùy chọn in:</span>
+            <label class="flex items-center gap-1 cursor-pointer"><input id="rpt-opt-img" type="checkbox" checked class="accent-blue-600" onchange="vlabRenderReportBody()"><span>Ảnh thí nghiệm &amp; Đồ thị</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input id="rpt-opt-table" type="checkbox" checked class="accent-blue-600" onchange="vlabRenderReportBody()"><span>Bảng số liệu</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input id="rpt-opt-ai" type="checkbox" checked class="accent-blue-600" onchange="vlabRenderReportBody()"><span>Nhận xét AI</span></label>
+            <label class="flex items-center gap-1 cursor-pointer"><input id="rpt-opt-sign" type="checkbox" checked class="accent-blue-600" onchange="vlabRenderReportBody()"><span>Khung chấm điểm</span></label>
+          </div>
+          <span class="text-[10px] text-slate-500">💡 Thông tin học sinh tự động lưu cho các lần sau</span>
+        </div>
+      </div>
+
+      <!-- Nội dung trang A4 chuẩn in ấn -->
+      <div id="ai-report-body" class="p-6 sm:p-9 space-y-5 text-xs leading-relaxed text-slate-900 bg-white"></div>
     </div>
   </div>
 
@@ -4725,6 +4814,7 @@
         else if (tab === 'challenges') chDraw();
       });
       updateAITutorContextUI();
+      if (typeof voiceRenderQuickChips === 'function' && voiceActive) voiceRenderQuickChips();
     }
 
     function setupCanvas(id) {
@@ -11243,22 +11333,11 @@
       showToast('Đã xuất dữ liệu AI Vision (.csv)!', 'success');
     }
     function aiOpenReportModal() {
-      const d = AI_DEMOS[aiV.mode];
-      document.getElementById('ai-report-body').innerHTML = `
-        <div class="text-center border-b border-slate-300 pb-3">
-          <div class="font-bold uppercase text-sm">PHIẾU BÁO CÁO THỰC HÀNH THÍ NGHIỆM (AI VISION)</div>
-          <div class="text-slate-600">Hệ thống V-Lab AI Hub 2026 • ${d.name}</div>
-        </div>
-        <div class="grid grid-cols-3 gap-3 text-center">
-          <div class="p-2 border border-slate-300 rounded"><strong>Kết quả đo:</strong><br>${d.result}</div>
-          <div class="p-2 border border-slate-300 rounded"><strong>Sai số δ:</strong><br>${d.err}</div>
-          <div class="p-2 border border-slate-300 rounded"><strong>Độ khớp R²:</strong><br>${d.r2}</div>
-        </div>
-        <div class="space-y-2">${d.cards.map(c => `<p>${c}</p>`).join('')}</div>
-      `;
-      document.getElementById('ai-report-modal').classList.remove('hidden');
+      if (typeof vlabOpenQuickReport === 'function') { vlabOpenQuickReport(); return; }
+      document.getElementById('ai-report-modal')?.classList.remove('hidden');
     }
-    function aiCloseReportModal() { document.getElementById('ai-report-modal').classList.add('hidden'); }
+    function aiCloseReportModal() { document.getElementById('ai-report-modal')?.classList.add('hidden'); }
+    function aiReportBackdropClick(e) { if (e.target && e.target.id === 'ai-report-modal') aiCloseReportModal(); }
 
     function aiPosAt(f, w, h) {
       const u = f / aiV.total;
@@ -17784,50 +17863,447 @@
     }
 
     // =========================================================================
-    // 22. VOICE LAB CONTROL (ĐIỀU KHIỂN BẰNG GIỌNG NÓI)
+    // 22. VOICE LAB CONTROL PRO (ĐIỀU KHIỂN 22 PHÂN HỆ & THÔNG SỐ BẰNG GIỌNG NÓI)
     // =========================================================================
-    let voiceRec = null, voiceActive = false;
+    let voiceRec = null, voiceActive = false, voiceRestartTimer = null;
+    const voiceState = {
+      ttsReply: true,
+      lastCmd: '',
+      lastTime: 0,
+      supported: !!(window.SpeechRecognition || window.webkitSpeechRecognition)
+    };
+
+    const VOICE_TAB_CHIPS = {
+      freefall:         ['Thả vật', 'Mặt Trăng', 'Ống Newton chân không', 'Độ cao 50', 'Phiếu A4'],
+      projectile:       ['Bắn vật', 'Góc 30', 'Góc 60', 'Ném ngang', 'Đặt lại'],
+      collision:        ['Bắt đầu', 'Đàn hồi', 'Va chạm mềm', 'Đặt lại'],
+      pendulum:         ['Tạm dừng', 'Chiều dài 2', 'Mặt Trăng', 'So sánh 2 con lắc'],
+      young:            ['Ghi số liệu', 'Bước sóng 633', 'Nước', 'Ánh sáng trắng'],
+      ohm:              ['Mở khóa K', 'Công suất cực đại', 'Đoản mạch', 'Ghi số liệu'],
+      gas:              ['Ghi số liệu', 'Nhiệt độ 500', 'Đẳng nhiệt', 'Đẳng tích'],
+      faraday:          ['Đảo cực', 'Máy phát xoay chiều', 'Ghi số liệu'],
+      decay:            ['Bắt đầu', 'Cộng một chu kì', 'Tấm giấy', 'Tấm chì'],
+      resonance:        ['Quét tần số', 'Tới hạn', 'Ghi số liệu', 'Đặt lại'],
+      photoelectric:    ['Bước sóng 254', 'Tìm điện áp hãm', 'Ghi số liệu'],
+      michelson:        ['Cộng một vân', 'Buồng khí', 'Ghi số liệu'],
+      lorentz:          ['Bắn chùm', 'Đảo chiều B', 'Tách chùm', 'Ghi số liệu'],
+      aivision:         ['Chạy AI phân tích', 'Phiếu A4', 'Giải thích'],
+      curriculum:       ['Bài tiếp theo', 'Giải thích', 'Đố vui'],
+      'chem-curriculum':['Bài tiếp theo', 'Giải thích', 'Đố vui'],
+      'chem-titration': ['Mở khóa buret', 'Nhỏ một giọt', 'Tới tương đương', 'Ghi số liệu'],
+      'chem-kinetics':  ['Bắt đầu', 'Nhiệt độ 520', 'Bật xúc tác', 'Bột mịn'],
+      'chem-electrochem':['Tháo cầu muối', 'Lắp cầu muối', 'Pin Mg Cu', 'Ghi số liệu'],
+      'chem-3d':        ['Nguyên tử 3D', 'Phân tử nước', 'Lấp đầy', 'Chụp ảnh'],
+      challenges:       ['Khai hỏa', 'Gợi ý', 'Nhiệm vụ 4', 'Nhiệm vụ 6'],
+      'youtube-lab':    ['Giải thích', 'Mở rơi tự do', 'Mở phân tử 3D']
+    };
+
+    function voiceRenderQuickChips() {
+      const box = document.getElementById('voice-quick-chips');
+      if (!box) return;
+      const base = VOICE_TAB_CHIPS[activeTab] || ['Bắt đầu', 'Đặt lại', 'Giải thích'];
+      const merged = [...base, 'Giải thích', 'Mở thử thách'].filter((v, i, a) => a.indexOf(v) === i).slice(0, 6);
+      box.innerHTML = `<span class="text-[10px] font-bold text-slate-400 uppercase mr-0.5">Lệnh nhanh:</span>` +
+        merged.map(lbl => {
+          const safe = lbl.replace(/'/g, "\\'");
+          return `<button type="button" onclick="processVoiceCommand('${safe}', true)" class="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 border border-slate-700 text-slate-200 transition">"${escapeHTML(lbl)}"</button>`;
+        }).join('');
+    }
+
+    function toggleVoiceHelp(force) {
+      const p = document.getElementById('voice-help-panel');
+      if (!p) return;
+      if (typeof force === 'boolean') p.classList.toggle('hidden', !force);
+      else p.classList.toggle('hidden');
+    }
+
+    function toggleVoiceFeedbackTTS() {
+      voiceState.ttsReply = !voiceState.ttsReply;
+      const b = document.getElementById('voice-tts-btn');
+      if (b) b.textContent = voiceState.ttsReply ? '🔊' : '🔇';
+      if (!voiceState.ttsReply && window.speechSynthesis) window.speechSynthesis.cancel();
+      showToast(voiceState.ttsReply ? 'Đã bật phản hồi giọng nói tiếng Việt!' : 'Đã tắt phản hồi giọng nói.', 'info');
+    }
+
+    function voiceReply(msg, toastType = 'success') {
+      const act = document.getElementById('voice-last-action');
+      if (act) act.textContent = `✓ ${msg}`;
+      showToast(`🎙️ ${msg}`, toastType);
+      if (voiceState.ttsReply && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(msg.replace(/[🎙️★•→←]/g, ''));
+          u.lang = 'vi-VN'; u.rate = 1.12;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    }
+
+    function voiceStartRecognizer() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const tr = document.getElementById('voice-transcript');
+      const bd = document.getElementById('voice-bar-dot');
+      if (!SR) {
+        if (tr) tr.textContent = 'Trình duyệt không có Web Speech — hãy gõ lệnh vào ô bên phải hoặc bấm chip!';
+        if (bd) bd.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+        return;
+      }
+      try { if (voiceRec) voiceRec.abort(); } catch (e) {}
+      try {
+        voiceRec = new SR();
+        voiceRec.lang = 'vi-VN';
+        voiceRec.continuous = true;
+        voiceRec.interimResults = true;
+        voiceRec.maxAlternatives = 1;
+
+        voiceRec.onstart = () => {
+          if (bd) bd.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 pulse-dot';
+          if (tr && voiceActive) tr.textContent = 'Đang lắng nghe lệnh tiếng Việt...';
+        };
+        voiceRec.onresult = ev => {
+          const res = ev.results[ev.results.length - 1];
+          const txt = (res?.[0]?.transcript || '').trim();
+          if (!txt) return;
+          if (tr) tr.textContent = res.isFinal ? `Đã nghe: "${txt}"` : `Đang nói: "${txt}..."`;
+          if (res.isFinal) processVoiceCommand(txt);
+        };
+        voiceRec.onerror = ev => {
+          if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+            if (tr) tr.textContent = 'Chưa cấp quyền Micro — hãy cho phép Micro hoặc gõ lệnh vào ô bên phải!';
+            if (bd) bd.className = 'w-2.5 h-2.5 rounded-full bg-amber-500';
+          }
+        };
+        voiceRec.onend = () => {
+          if (voiceActive) {
+            clearTimeout(voiceRestartTimer);
+            voiceRestartTimer = setTimeout(() => {
+              if (voiceActive) voiceStartRecognizer();
+            }, 350);
+          }
+        };
+        voiceRec.start();
+      } catch (e) {}
+    }
+
+    function voiceRestartMic() {
+      if (!voiceActive) { toggleVoiceControl(true); return; }
+      voiceStartRecognizer();
+      showToast('🎙️ Đã làm mới kết nối Micro!', 'info');
+    }
 
     function toggleVoiceControl(force) {
       const next = typeof force === 'boolean' ? force : !voiceActive;
       voiceActive = next;
+      clearTimeout(voiceRestartTimer);
       const bar = document.getElementById('voice-cmd-bar');
       const dot = document.getElementById('voice-dot');
+      const lbl = document.getElementById('voice-lbl');
       if (bar) bar.classList.toggle('hidden', !next);
-      if (dot) dot.className = next ? 'w-2 h-2 rounded-full bg-rose-500 pulse-dot' : 'w-2 h-2 rounded-full bg-slate-500';
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (next && SR) {
-        try {
-          voiceRec = new SR();
-          voiceRec.lang = 'vi-VN'; voiceRec.continuous = true;
-          voiceRec.onresult = ev => {
-            const txt = ev.results[ev.results.length - 1][0].transcript;
-            document.getElementById('voice-transcript').textContent = `Nghe: "${txt}"`;
-            processVoiceCommand(txt);
-          };
-          voiceRec.start();
-        } catch (e) {}
-      } else if (!next && voiceRec) {
-        try { voiceRec.stop(); } catch (e) {}
+      if (dot) dot.className = next ? 'w-2 h-2 rounded-full bg-rose-500 pulse-dot' : 'w-2 h-2 rounded-full bg-blue-500';
+      if (lbl) lbl.textContent = next ? '🎙️ Đang nghe' : '🎙️ Giọng nói';
+      if (next) {
+        voiceRenderQuickChips();
+        voiceStartRecognizer();
+      } else {
+        toggleVoiceHelp(false);
+        if (voiceRec) {
+          try { voiceRec.onend = null; voiceRec.stop(); } catch (e) {}
+        }
       }
     }
 
-    function processVoiceCommand(raw) {
-      const cmd = (raw || '').toLowerCase();
-      if (cmd.includes('phân tử') || cmd.includes('3d')) { selectTab('chem-3d'); showToast('🎙️ Mở Phân tử Hóa học 3D', 'success'); }
-      else if (cmd.includes('thử thách') || cmd.includes('game')) { selectTab('challenges'); showToast('🎙️ Mở Chế độ Thử thách 3★', 'success'); }
-      else if (cmd.includes('giải thích') || cmd.includes('ai')) { toggleAITutor(true); askAITutor('analyze'); }
-      else if (cmd.includes('chuẩn độ') || cmd.includes('axit')) { selectTab('chem-titration'); showToast('🎙️ Mở thí nghiệm Chuẩn độ Acid–Base', 'success'); }
-      else if (cmd.includes('pin')) { selectTab('chem-electrochem'); showToast('🎙️ Mở Pin điện hóa Galvani', 'success'); }
-      else if (cmd.includes('youtube') || cmd.includes('xem video')) { selectTab('youtube-lab'); showToast('🎙️ Mở Kho Video Thí nghiệm YouTube', 'success'); }
-      else if (cmd.includes('video') || cmd.includes('vision')) { selectTab('aivision'); showToast('🎙️ Mở AI Phân tích Video', 'success'); }
-      else if (cmd.includes('thả vật') || cmd.includes('bắt đầu') || cmd.includes('chạy')) {
-        if (activeTab === 'freefall') ffStart();
-        else if (activeTab === 'projectile') pjLaunch();
-        else if (activeTab === 'aivision') aiRun();
-        showToast('🎙️ Đã kích hoạt thí nghiệm!', 'success');
+    function voiceSubmitText(e) {
+      e.preventDefault();
+      const inp = document.getElementById('voice-cmd-input');
+      const q = (inp?.value || '').trim();
+      if (!q) return;
+      inp.value = '';
+      const tr = document.getElementById('voice-transcript');
+      if (tr) tr.textContent = `Lệnh gõ: "${q}"`;
+      processVoiceCommand(q, true);
+    }
+
+    function voiceExtractNumber(cmd) {
+      const m = cmd.match(/-?\d+(?:[.,]\d+)?/);
+      if (m) return parseFloat(m[0].replace(',', '.'));
+      const words = { 'mot': 1, 'hai': 2, 'ba': 3, 'bon': 4, 'nam': 5, 'sau': 6, 'bay': 7, 'tam': 8, 'chin': 9, 'muoi': 10 };
+      for (const [k, v] of Object.entries(words)) {
+        if (new RegExp(`\\b${k}\\b`).test(cmd)) return v;
+      }
+      return null;
+    }
+
+    function voiceStartActiveExp() {
+      switch (activeTab) {
+        case 'freefall': ffStart(); return 'Đã thả vật rơi tự do';
+        case 'projectile': pjLaunch(); return 'Đã bắn vật chuyển động parabol';
+        case 'collision': if (!col.running) colToggle(); return 'Đã chạy thí nghiệm va chạm';
+        case 'pendulum': if (!pd.playing) pdToggle(); return 'Đã cho con lắc dao động';
+        case 'faraday': { const c = document.getElementById('far-auto'); if (c) c.checked = true; return 'Đã bật chuyển động nam châm Faraday'; }
+        case 'decay': if (!dec.running) decToggle(); return 'Đã bắt đầu phân rã phóng xạ';
+        case 'resonance': if (!res.playing) resToggle(); return 'Đã chạy dao động cưỡng bức';
+        case 'photoelectric': if (!pe.playing) peToggle(); return 'Đã bật chùm sáng quang điện';
+        case 'michelson': if (!mc.auto) mcToggle(); return 'Đã bật quét gương Michelson';
+        case 'lorentz': lorToggle(); return 'Đã bắn chùm hạt vào khối phổ kế';
+        case 'aivision': aiRun(); return 'Đã chạy AI phân tích video';
+        case 'chem-titration': if (!ct.auto) ctToggleAuto(); return 'Đã mở khóa Buret chuẩn độ';
+        case 'chem-kinetics': ckToggle(true); return 'Đã bắt đầu phản ứng hóa học';
+        case 'chem-electrochem': if (!ce.closed) ceToggle(); return 'Đã đóng mạch Pin Galvani';
+        case 'challenges': if (chState.mission === 1) { ch1Shoot(); return 'Đã khai hỏa Parabol!'; } return 'Hãy thao tác ở nhiệm vụ hiện tại';
+        case 'ohm': if (!ohm.switchClosed) ohmToggleSwitch(); return 'Đã đóng khóa K mạch điện';
+        case 'gas': if (!gas.playing) gasTogglePlay(); return 'Đã chạy mô phỏng khí lí tưởng';
+        default: return 'Phân hệ hiện tại đã sẵn sàng';
       }
     }
+
+    function voicePauseActiveExp() {
+      switch (activeTab) {
+        case 'freefall': ffPause(); return 'Đã tạm dừng rơi tự do';
+        case 'projectile': if (pj.running && !pj.paused) pjTogglePause(); return 'Đã tạm dừng ném xiên';
+        case 'collision': if (col.running) colToggle(); return 'Đã tạm dừng va chạm';
+        case 'pendulum': if (pd.playing) pdToggle(); return 'Đã tạm dừng con lắc đơn';
+        case 'ohm': if (ohm.switchClosed) ohmToggleSwitch(); return 'Đã ngắt khóa K mạch điện';
+        case 'gas': if (gas.playing) gasTogglePlay(); return 'Đã tạm dừng khí lí tưởng';
+        case 'faraday': { const c = document.getElementById('far-auto'); if (c) c.checked = false; return 'Đã dừng nam châm Faraday'; }
+        case 'decay': if (dec.running) decToggle(); return 'Đã tạm dừng phóng xạ';
+        case 'resonance': if (res.playing) resToggle(); return 'Đã tạm dừng cộng hưởng';
+        case 'photoelectric': if (pe.playing) peToggle(); return 'Đã tạm dừng quang điện';
+        case 'michelson': if (mc.auto) mcToggle(); return 'Đã dừng quét gương Michelson';
+        case 'aivision': if (aiV.playing) aiTogglePlay(); return 'Đã tạm dừng video AI';
+        case 'chem-titration': if (ct.auto) ctToggleAuto(); return 'Đã khóa Buret chuẩn độ';
+        case 'chem-kinetics': ckToggle(false); return 'Đã tạm dừng phản ứng';
+        case 'chem-electrochem': if (ce.closed) ceToggle(); return 'Đã ngắt mạch Pin Galvani';
+        default: return 'Đã tạm dừng thí nghiệm';
+      }
+    }
+
+    function voiceResetActiveExp() {
+      const map = {
+        freefall: ffReset, projectile: pjReset, collision: colReset, pendulum: pdReset,
+        decay: decReset, resonance: resReset, photoelectric: peReset, michelson: mcReset,
+        lorentz: lorReset, 'chem-titration': ctReset, 'chem-kinetics': ckReset,
+        'chem-electrochem': ceResetRun, 'chem-3d': mol3dResetCam
+      };
+      if (map[activeTab]) { map[activeTab](); return 'Đã đặt lại thí nghiệm về ban đầu'; }
+      return 'Đã làm mới trạng thái hiện tại';
+    }
+
+    function voiceRecordActiveExp() {
+      const map = {
+        young: ygMeasureLambda, ohm: ohmRecordPoint, gas: gasRecordState, faraday: farRecordSample,
+        resonance: resRecordPoint, photoelectric: peRecordPoint, michelson: mcRecordSample,
+        lorentz: lorRecordSample, 'chem-titration': ctRecordPoint, 'chem-kinetics': ckRecordRun,
+        'chem-electrochem': ceRecordSample
+      };
+      if (map[activeTab]) { map[activeTab](); return 'Đã ghi số liệu vào bảng thực hành'; }
+      return 'Phân hệ này tự động ghi số liệu khi chạy';
+    }
+
+    function processVoiceCommand(raw, bypassDebounce = false) {
+      const norm = navNormalizeVN(raw || '').trim();
+      if (!norm) return;
+      const now = Date.now();
+      if (!bypassDebounce && norm === voiceState.lastCmd && (now - voiceState.lastTime) < 1200) return;
+      voiceState.lastCmd = norm; voiceState.lastTime = now;
+
+      const num = voiceExtractNumber(norm);
+      const goTab = (tab, label) => { selectTab(tab); voiceRenderQuickChips(); voiceReply(`Đã mở ${label}`); };
+
+      // 1. Lệnh hệ thống: Báo cáo A4 / Word / CSV / Đóng thanh giọng nói / Trợ lý AI
+      if (norm.includes('tai word') || norm.includes('xuat word')) {
+        vlabOpenQuickReport(); setTimeout(vlabExportReportWord, 220);
+        voiceReply('Đang xuất Phiếu Báo cáo ra tệp Word'); return;
+      }
+      if (norm.includes('bao cao') || norm.includes('phieu a4') || norm.includes('in pdf') || norm.includes('xuat pdf')) {
+        vlabOpenQuickReport(); voiceReply('Đã mở Phiếu Báo cáo Thực hành A4'); return;
+      }
+      if (norm.includes('xuat csv') || norm.includes('tai bang')) {
+        vlabExportQuickCSV(); voiceReply('Đã xuất bảng số liệu CSV'); return;
+      }
+      if (norm.includes('tat giong noi') || norm.includes('tat micro')) {
+        toggleVoiceControl(false); showToast('🎙️ Đã tắt điều khiển giọng nói.', 'info'); return;
+      }
+      if (norm.includes('dong ai') || norm.includes('tat tro ly')) {
+        toggleAITutor(false); voiceReply('Đã đóng Trợ lý AI'); return;
+      }
+      if (norm.includes('do vui') || norm.includes('trac nghiem')) {
+        toggleAITutor(true); askAITutor('quiz'); voiceReply('Mở câu hỏi đố vui 4 đáp án'); return;
+      }
+      if (norm.includes('de hieu')) {
+        toggleAITutor(true); askAITutor('simple'); voiceReply('Trợ lý AI đang giải thích dễ hiểu'); return;
+      }
+      if (norm.includes('cong thuc')) {
+        toggleAITutor(true); askAITutor('formula'); voiceReply('Mở tổng hợp công thức và lỗi sai'); return;
+      }
+      if (norm.includes('giai thich') || norm.includes('phan tich so lieu') || norm.includes('hoi ai')) {
+        toggleAITutor(true); askAITutor('analyze'); voiceReply('Trợ lý AI đang phân tích số liệu trực tiếp'); return;
+      }
+
+      // 2. Điều hướng sang toàn bộ 22 phân hệ (Ưu tiên cụm từ rõ ràng)
+      if (norm.includes('thu vien vat li') || norm.includes('sach giao khoa ly') || norm.includes('chuong trinh vat li')) { goTab('curriculum', 'Thư viện Vật lí THPT 2026'); return; }
+      if (norm.includes('thu vien hoa') || norm.includes('sach giao khoa hoa') || norm.includes('chuong trinh hoa')) { goTab('chem-curriculum', 'Thư viện Hóa học THPT 2026'); return; }
+      if (norm.includes('youtube') || norm.includes('kho video') || norm.includes('xem video')) { goTab('youtube-lab', 'Kho Video Thí nghiệm YouTube'); return; }
+      if (norm.includes('ai vision') || norm.includes('phan tich video') || norm.includes('camera')) { goTab('aivision', 'AI Phân tích Video'); return; }
+      if (norm.includes('thu thach') || norm.includes('tro choi') || norm.includes('game')) { goTab('challenges', 'Chế độ Thử thách Thực hành 18 sao'); return; }
+      if (norm.includes('nguyen tu 3d') || (norm.includes('nguyen tu') && activeTab === 'chem-3d')) {
+        if (activeTab !== 'chem-3d') selectTab('chem-3d');
+        mol3dSetMode('atom'); voiceRenderQuickChips(); voiceReply('Đã mở chế độ 118 Nguyên tử 3D'); return;
+      }
+      if (norm.includes('phan tu nuoc') || (activeTab === 'chem-3d' && (norm.includes('nuoc') || norm.includes('h2o')))) {
+        if (activeTab !== 'chem-3d') selectTab('chem-3d');
+        mol3dSetMode('mol'); loadMolecule3D('h2o'); voiceReply('Đang hiển thị phân tử nước H2O 3D'); return;
+      }
+      if (norm.includes('phan tu') || norm.includes('3d') || norm.includes('bang tuan hoan')) { goTab('chem-3d', 'Studio Phân tử và Nguyên tử 3D'); return; }
+      if (norm.includes('roi tu do')) { goTab('freefall', 'Thí nghiệm Rơi tự do và Ống Newton'); return; }
+      if (norm.includes('nem xien') || norm.includes('parabol')) { goTab('projectile', 'Thí nghiệm Ném xiên và Ném ngang'); return; }
+      if (norm.includes('va cham') && !norm.includes('toc do') && activeTab !== 'collision') { goTab('collision', 'Thí nghiệm Va chạm 1D'); return; }
+      if (norm.includes('con lac')) { goTab('pendulum', 'Thí nghiệm Con lắc đơn'); return; }
+      if (norm.includes('khe y') || norm.includes('y ang') || norm.includes('young') || norm.includes('giao thoa anh sang')) { goTab('young', 'Thí nghiệm Giao thoa khe Y-âng'); return; }
+      if (norm.includes('dinh luat om') || norm.includes('mach dien') || norm.includes('toan mach')) { goTab('ohm', 'Thí nghiệm Định luật Ôm toàn mạch'); return; }
+      if (norm.includes('khi li tuong') || norm.includes('piston')) { goTab('gas', 'Thí nghiệm Khí lí tưởng'); return; }
+      if (norm.includes('faraday') || norm.includes('cam ung dien tu')) { goTab('faraday', 'Thí nghiệm Cảm ứng điện từ Faraday'); return; }
+      if (norm.includes('phong xa') || norm.includes('ban ra') || norm.includes('geiger')) { goTab('decay', 'Thí nghiệm Phóng xạ và Chu kì bán rã'); return; }
+      if (norm.includes('cong huong') || norm.includes('cuong buc')) { goTab('resonance', 'Thí nghiệm Cộng hưởng cưỡng bức'); return; }
+      if (norm.includes('quang dien') || norm.includes('planck')) { goTab('photoelectric', 'Thí nghiệm Hiệu ứng Quang điện'); return; }
+      if (norm.includes('michelson') || norm.includes('giao thoa ke')) { goTab('michelson', 'Thí nghiệm Giao thoa kế Michelson'); return; }
+      if (norm.includes('lorentz') || norm.includes('khoi pho')) { goTab('lorentz', 'Thí nghiệm Khối phổ kế và Lực Lorentz'); return; }
+      if (norm.includes('chuan do') || norm.includes('axit') || norm.includes('acid')) { goTab('chem-titration', 'Thí nghiệm Chuẩn độ Acid Base'); return; }
+      if (norm.includes('toc do phan ung')) { goTab('chem-kinetics', 'Thí nghiệm Tốc độ phản ứng hóa học'); return; }
+      if (norm.includes('pin dien hoa') || norm.includes('galvani') || (norm.includes('mo pin'))) { goTab('chem-electrochem', 'Thí nghiệm Pin điện hóa Galvani'); return; }
+
+      // 3. Lệnh thông số định lượng & preset chuyên sâu theo thí nghiệm đang mở
+      // 3a. Chọn hành tinh (Trái Đất / Mặt Trăng / Sao Hỏa / Sao Mộc)
+      if (norm.includes('mat trang') || norm.includes('sao hoa') || norm.includes('trai dat') || norm.includes('sao moc')) {
+        const gVal = norm.includes('mat trang') ? 1.62 : norm.includes('sao hoa') ? 3.72 : norm.includes('sao moc') ? 24.79 : 9.81;
+        const pName = norm.includes('mat trang') ? 'Mặt Trăng' : norm.includes('sao hoa') ? 'Sao Hỏa' : norm.includes('sao moc') ? 'Sao Mộc' : 'Trái Đất';
+        if (activeTab === 'freefall') { ffSetG(gVal); voiceReply(`Đã chuyển sang ${pName}, g bằng ${gVal}`); return; }
+        if (activeTab === 'projectile') { pjSetG(gVal); voiceReply(`Đã chuyển sang ${pName}`); return; }
+        if (activeTab === 'pendulum') { pdSetG(gVal, pName); voiceReply(`Đã đưa con lắc lên ${pName}`); return; }
+      }
+
+      // 3b. Chỉnh số thanh trượt bằng giọng nói
+      if (num !== null) {
+        if (activeTab === 'freefall' && (norm.includes('do cao') || norm.includes('cao'))) {
+          const v = Math.max(5, Math.min(60, num));
+          document.getElementById('ff-h').value = v; ffReset();
+          voiceReply(`Đã chỉnh độ cao thả thành ${v} mét`); return;
+        }
+        if (activeTab === 'projectile' && norm.includes('goc')) {
+          const v = Math.max(0, Math.min(85, num));
+          document.getElementById('pj-ang').value = v; pjUpdateUI();
+          voiceReply(`Đã chỉnh góc ném thành ${v} độ`); return;
+        }
+        if (activeTab === 'projectile' && norm.includes('van toc')) {
+          const v = Math.max(10, Math.min(45, num));
+          document.getElementById('pj-v0').value = v; pjUpdateUI();
+          voiceReply(`Đã chỉnh vận tốc đầu thành ${v} mét trên giây`); return;
+        }
+        if (activeTab === 'pendulum' && (norm.includes('chieu dai') || norm.includes('day'))) {
+          const v = Math.max(0.4, Math.min(3.0, num));
+          document.getElementById('pd-l').value = v; pdReset();
+          voiceReply(`Đã chỉnh chiều dài dây thành ${v} mét`); return;
+        }
+        if (activeTab === 'young' && norm.includes('buoc song')) {
+          const v = Math.max(380, Math.min(760, num));
+          ygSetMode('mono'); document.getElementById('yg-lam').value = v; ygDraw();
+          voiceReply(`Đã chỉnh bước sóng khe Y-âng thành ${v} nanomet`); return;
+        }
+        if (activeTab === 'photoelectric' && norm.includes('buoc song')) {
+          const v = Math.max(160, Math.min(720, num));
+          document.getElementById('pe-lam').value = v; peUpdate();
+          voiceReply(`Đã chỉnh bước sóng quang điện thành ${v} nanomet`); return;
+        }
+        if (activeTab === 'gas' && norm.includes('nhiet do')) {
+          const v = Math.max(150, Math.min(700, num));
+          document.getElementById('gas-T').value = v; gasOnSlider('T');
+          voiceReply(`Đã chỉnh nhiệt độ khí thành ${v} Kenvin`); return;
+        }
+        if (activeTab === 'chem-kinetics' && norm.includes('nhiet do')) {
+          const v = Math.max(250, Math.min(600, num));
+          document.getElementById('ck-T').value = v; ckUpdate();
+          voiceReply(`Đã chỉnh nhiệt độ phản ứng thành ${v} Kenvin`); return;
+        }
+        if (activeTab === 'challenges' && norm.includes('nhiem vu')) {
+          const m = Math.max(1, Math.min(6, Math.round(num)));
+          chSelectMission(m); voiceReply(`Đã chuyển sang Nhiệm vụ số ${m}`); return;
+        }
+      }
+
+      // 3c. Các preset & thao tác chuyên biệt từng phân hệ
+      if (activeTab === 'freefall' && norm.includes('newton')) {
+        const hasAir = norm.includes('khong khi');
+        ffPresetNewton(hasAir); voiceReply(hasAir ? 'Chạy Ống Newton có không khí' : 'Chạy Ống Newton chân không'); return;
+      }
+      if (activeTab === 'projectile' && norm.includes('nem ngang')) { pjPreset('horizontal'); voiceReply('Đã chuyển sang chế độ Ném ngang'); return; }
+      if (activeTab === 'collision' && norm.includes('dan hoi')) { colPreset('elastic'); voiceReply('Đã chọn Va chạm đàn hồi hoàn toàn'); return; }
+      if (activeTab === 'collision' && norm.includes('mem')) { colPreset('inelastic'); voiceReply('Đã chọn Va chạm mềm'); return; }
+      if (activeTab === 'pendulum' && norm.includes('so sanh')) { pdPreset('compare'); voiceReply('Đã bật chế độ so sánh 2 con lắc'); return; }
+      if (activeTab === 'young' && norm.includes('trang')) { ygSetMode('white'); voiceReply('Đã bật chế độ giao thoa ánh sáng trắng'); return; }
+      if (activeTab === 'young' && norm.includes('nuoc')) { ygSetN(1.33, 'Nước'); voiceReply('Đã nhúng khe Y-âng vào nước'); return; }
+      if (activeTab === 'ohm' && norm.includes('doan mach')) { ohmPreset('short'); voiceReply('Cảnh báo đang mô phỏng đoản mạch'); return; }
+      if (activeTab === 'ohm' && (norm.includes('cuc dai') || norm.includes('p max'))) { ohmPreset('pmax'); voiceReply('Đã chỉnh mạch đạt công suất cực đại'); return; }
+      if (activeTab === 'ohm' && norm.includes('mo khoa')) { if (ohm.switchClosed) ohmToggleSwitch(); voiceReply('Đã mở khóa K'); return; }
+      if (activeTab === 'ohm' && norm.includes('dong khoa')) { if (!ohm.switchClosed) ohmToggleSwitch(); voiceReply('Đã đóng khóa K'); return; }
+      if (activeTab === 'gas' && norm.includes('dang nhiet')) { gasSetProcess('isothermal'); voiceReply('Đã chọn quá trình đẳng nhiệt'); return; }
+      if (activeTab === 'gas' && norm.includes('dang tich')) { gasSetProcess('isochoric'); voiceReply('Đã chọn quá trình đẳng tích'); return; }
+      if (activeTab === 'gas' && norm.includes('dang ap')) { gasSetProcess('isobaric'); voiceReply('Đã chọn quá trình đẳng áp'); return; }
+      if (activeTab === 'faraday' && norm.includes('dao cuc')) { farFlip(); voiceReply('Đã đảo cực nam châm Bắc Nam'); return; }
+      if (activeTab === 'faraday' && (norm.includes('xoay chieu') || norm.includes('may phat'))) { farSetMode('rotate'); voiceReply('Đã chuyển sang chế độ Máy phát xoay chiều'); return; }
+      if (activeTab === 'decay' && norm.includes('chu ki')) { decStepHalfLife(); voiceReply('Đã tua nhanh thêm 1 chu kì bán rã'); return; }
+      if (activeTab === 'decay' && norm.includes('giay')) { decSetShield('paper'); voiceReply('Đã đặt tấm chắn bằng giấy'); return; }
+      if (activeTab === 'decay' && norm.includes('nhom')) { decSetShield('al'); voiceReply('Đã đặt tấm chắn bằng nhôm'); return; }
+      if (activeTab === 'decay' && norm.includes('chi')) { decSetShield('lead'); voiceReply('Đã đặt tấm chắn bằng chì'); return; }
+      if (activeTab === 'resonance' && norm.includes('quet')) { resToggleSweep(); voiceReply('Đã bật quét tần số cộng hưởng'); return; }
+      if (activeTab === 'resonance' && norm.includes('toi han')) { resPreset('critical'); voiceReply('Đã chọn tắt dần tới hạn'); return; }
+      if (activeTab === 'photoelectric' && norm.includes('ham')) { peFindStopping(); voiceReply('Đã đưa điện áp về đúng hiệu điện thế hãm'); return; }
+      if (activeTab === 'michelson' && norm.includes('van')) { mcStepHalfLambda(); voiceReply('Đã dịch gương đúng nửa bước sóng thêm 1 vân'); return; }
+      if (activeTab === 'michelson' && norm.includes('buong khi')) { mcSetMode('gas'); voiceReply('Đã chuyển sang chế độ Buồng khí đo chiết suất'); return; }
+      if (activeTab === 'lorentz' && norm.includes('dao chieu')) { lorFlipB(); voiceReply('Đã đảo chiều từ trường B'); return; }
+      if (activeTab === 'lorentz' && norm.includes('tach chum')) { lorSetMode('beam'); voiceReply('Đã chuyển sang chế độ tách chùm đồng vị'); return; }
+      if (activeTab === 'chem-titration' && norm.includes('giot')) { ctAddVolume(0.05); voiceReply('Đã nhỏ thêm 1 giọt NaOH'); return; }
+      if (activeTab === 'chem-titration' && norm.includes('tuong duong')) { ctJumpToEq(); voiceReply('Đã đưa dung dịch tới điểm tương đương'); return; }
+      if (activeTab === 'chem-titration' && norm.includes('mau an')) { ctToggleMystery(); voiceReply('Đã chuyển chế độ thử thách mẫu ẩn'); return; }
+      if (activeTab === 'chem-kinetics' && norm.includes('xuc tac')) { ckPreset('cat'); voiceReply('Đã thêm chất xúc tác hạ năng lượng hoạt hóa'); return; }
+      if (activeTab === 'chem-kinetics' && norm.includes('bot min')) { ckPreset('powder'); voiceReply('Đã chuyển chất rắn sang dạng bột mịn'); return; }
+      if (activeTab === 'chem-electrochem' && norm.includes('thao cau muoi')) { if (ce.bridge) ceToggleBridge(); voiceReply('Đã tháo cầu muối, mạch ion bị hở'); return; }
+      if (activeTab === 'chem-electrochem' && norm.includes('lap cau muoi')) { if (!ce.bridge) ceToggleBridge(); voiceReply('Đã lắp cầu muối KNO3'); return; }
+      if (activeTab === 'chem-electrochem' && norm.includes('mg cu')) { ceSelectPair('Mg-Cu'); voiceReply('Đã ghép Pin Galvani Magie Đồng'); return; }
+      if (activeTab === 'chem-3d' && norm.includes('lap day')) { mol3dSetStyle('space'); voiceReply('Đã chuyển sang kiểu mô hình lấp đầy'); return; }
+      if (activeTab === 'chem-3d' && norm.includes('chup anh')) { mol3dSnapshot(); voiceReply('Đã chụp ảnh mô hình 3D'); return; }
+      if (activeTab === 'challenges' && norm.includes('goi y')) { chToggleHint(); voiceReply('Đã mở gợi ý công thức nhiệm vụ'); return; }
+      if ((activeTab === 'curriculum' || activeTab === 'chem-curriculum') && (norm.includes('bai tiep') || norm.includes('tiep theo'))) {
+        if (activeTab === 'curriculum') currStepLesson(1); else chemStepLesson(1);
+        voiceReply('Đã chuyển sang bài học tiếp theo'); return;
+      }
+      if ((activeTab === 'curriculum' || activeTab === 'chem-curriculum') && norm.includes('bai truoc')) {
+        if (activeTab === 'curriculum') currStepLesson(-1); else chemStepLesson(-1);
+        voiceReply('Đã quay lại bài học trước'); return;
+      }
+
+      // 4. Lệnh điều khiển chung (Chạy / Tạm dừng / Đặt lại / Ghi số liệu)
+      if (norm.includes('ghi so lieu') || norm.includes('ghi do') || norm.includes('luu so sanh') || norm.includes('ghi vet')) {
+        voiceReply(voiceRecordActiveExp()); return;
+      }
+      if (norm.includes('dat lai') || norm.includes('lam lai') || norm.includes('xoa vet') || norm.includes('reset')) {
+        voiceReply(voiceResetActiveExp()); return;
+      }
+      if (norm.includes('tam dung') || norm.includes('dung lai') || norm.includes('ngat mach') || norm.includes('khoa buret')) {
+        voiceReply(voicePauseActiveExp()); return;
+      }
+      if (norm.includes('tha vat') || norm.includes('ban vat') || norm.includes('khai hoa') || norm.includes('ban chum') || norm.includes('bat dau') || norm.includes('chay') || norm.includes('mo khoa buret')) {
+        voiceReply(voiceStartActiveExp()); return;
+      }
+
+      showToast(`🎙️ Chưa khớp lệnh "${raw}" — bấm "❓ Lệnh" để xem câu lệnh mẫu!`, 'info');
+    }
+
+    // Phím tắt Alt+V bật/tắt nhanh điều khiển giọng nói
+    document.addEventListener('keydown', e => {
+      if (e.altKey && (e.key === 'v' || e.key === 'V')) {
+        e.preventDefault();
+        toggleVoiceControl();
+      }
+    });
 
     // =========================================================================
     // 23. TRỢ LÝ AI PHÂN TÍCH THÍ NGHIỆM PRO (SMART OFFLINE 22 TAB + GEMINI API)
@@ -18910,43 +19386,463 @@
       vlabSyncHeroBanner(tab);
     };
 
-    function vlabOpenQuickReport() {
-      if (activeTab === 'aivision' && typeof aiOpenReportModal === 'function') {
-        aiOpenReportModal();
-        return;
+    // =========================================================================
+    // HỆ THỐNG XUẤT PHIẾU BÁO CÁO THỰC HÀNH CHUẨN A4 (PDF + WORD .DOC + ẢNH)
+    // =========================================================================
+    const vlabReportState = {
+      snapshots: [],
+      timestamp: '',
+      reportCode: '',
+      meta: { name: '', cls: '', school: '', teacher: '' }
+    };
+
+    function vlabLoadReportMeta() {
+      try {
+        const raw = localStorage.getItem('vlab2026_report_meta');
+        if (raw) {
+          const d = JSON.parse(raw);
+          vlabReportState.meta = {
+            name: d.name || '', cls: d.cls || '', school: d.school || '', teacher: d.teacher || ''
+          };
+        }
+      } catch (e) {}
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setV('rpt-student-name', vlabReportState.meta.name);
+      setV('rpt-student-class', vlabReportState.meta.cls);
+      setV('rpt-school', vlabReportState.meta.school);
+      setV('rpt-teacher', vlabReportState.meta.teacher);
+    }
+
+    function vlabSaveReportMeta() {
+      const getV = id => (document.getElementById(id)?.value || '').trim();
+      vlabReportState.meta = {
+        name: getV('rpt-student-name'),
+        cls: getV('rpt-student-class'),
+        school: getV('rpt-school'),
+        teacher: getV('rpt-teacher')
+      };
+      try { localStorage.setItem('vlab2026_report_meta', JSON.stringify(vlabReportState.meta)); } catch (e) {}
+      vlabSyncMetaPreviewOnly();
+    }
+
+    function vlabSyncMetaPreviewOnly() {
+      const m = vlabReportState.meta;
+      const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setT('rpt-out-school', m.school ? m.school.toUpperCase() : 'TRƯỜNG THPT .................................');
+      setT('rpt-out-name', m.name || '........................................');
+      setT('rpt-out-class', m.cls || '....................');
+      setT('rpt-out-teacher', m.teacher || '........................................');
+      setT('rpt-out-sign-student', m.name || '........................................');
+      setT('rpt-out-sign-teacher', m.teacher || '........................................');
+    }
+
+    function vlabSaveConclusion(val) {
+      try { localStorage.setItem('vlab2026_rpt_note_' + activeTab, val); } catch (e) {}
+      const pr = document.getElementById('rpt-concl-print');
+      if (pr) pr.innerHTML = escapeHTML(val).replace(/\n/g, '<br>') || '<em class="text-slate-400">Học sinh ghi nhận xét, đánh giá sai số và kết luận thực nghiệm tại đây...</em>';
+    }
+
+    function vlabLoadConclusion() {
+      try { return localStorage.getItem('vlab2026_rpt_note_' + activeTab) || ''; } catch (e) { return ''; }
+    }
+
+    function vlabCaptureTabCanvases() {
+      const snaps = [];
+      const captionMap = {
+        'cv-ff': 'Tháp Rơi tự do & Ống Newton', 'cv-ff-vt': 'Đồ thị vận tốc v(t)', 'cv-ff-st': 'Đồ thị quãng đường s(t)',
+        'cv-pj': 'Quỹ đạo Ném xiên / Ném ngang', 'cv-pj-graph': 'Đồ thị v_x(t) & v_y(t)',
+        'cv-col': 'Bàn đệm khí Va chạm 1D', 'cv-col-graph': 'Đồ thị vận tốc v₁, v₂(t)',
+        'cv-pd': 'Thí nghiệm Con lắc đơn & Cổng quang', 'cv-pd-graph': 'Đồ thị dao động / Pha',
+        'cv-yg-bench': 'Sơ đồ sóng cầu Huygens (S₁, S₂)', 'cv-yg': 'Hệ vân giao thoa & Cường độ I(x)',
+        'cv-ohm': 'Sơ đồ Mạch điện kín (Ôm toàn mạch)', 'cv-ohm-graph': 'Đồ thị P(R_N) / Đặc tuyến U(I)',
+        'cv-gas': 'Xi-lanh Khí lí tưởng, Áp kế & Nhiệt kế', 'cv-gas-pv': 'Đồ thị trạng thái p–V / Maxwell',
+        'cv-far': 'Thí nghiệm Cảm ứng Faraday – Lenz', 'cv-far-graph': 'Đồ thị Từ thông Φ(t) & e_c(t)',
+        'cv-dec': 'Buồng Phóng xạ, Tấm chắn & Geiger', 'cv-dec-graph': 'Đồ thị phân rã N(t)',
+        'cv-res': 'Hệ Lò xo – Giảm chấn – Ngoại lực', 'cv-res-xt': 'Đồ thị li độ x(t) / Pha', 'cv-res-aw': 'Đường cong Cộng hưởng A(ω)',
+        'cv-pe': 'Ống Quang điện chân không', 'cv-pe-iu': 'Đặc tuyến I(U_AK)', 'cv-pe-kf': 'Đồ thị Einstein K_max(f)',
+        'cv-mc-opt': 'Bàn quang học Michelson', 'cv-mc-fringe': 'Hệ vân giao thoa màn dò', 'cv-mc-graph': 'Tín hiệu Photodiode I(Δd)',
+        'cv-lor': 'Buồng Khối phổ kế & Lực Lorentz', 'cv-lor-spec': 'Phổ khối Bản dò I(2R) / R(B)',
+        'cv-ai': 'Khung hình AI Computer Vision', 'cv-ai-chart': 'Đồ thị Hồi quy AI #1', 'cv-ai-chart2': 'Đồ thị Hồi quy AI #2',
+        'cv-curr-demo': 'Mô phỏng minh họa bài học Vật lí', 'cv-chem-demo': 'Mô phỏng minh họa bài học Hóa học',
+        'cv-ct': 'Bộ Buret Chuẩn độ & Máy đo pH', 'cv-ct-graph': 'Đường cong chuẩn độ pH(V)',
+        'cv-ck': 'Bình phản ứng 2D Thuyết va chạm', 'cv-ck-graph': 'Đồ thị Động học / Năng lượng Eₐ',
+        'cv-ce': 'Sơ đồ Pin điện hóa Galvani', 'cv-ce-graph': 'Thang Thế điện cực E° / Phóng điện',
+        'cv-ch': 'Sân khấu Thử thách Thực hành STEM'
+      };
+
+      if (activeTab === 'chem-3d' && typeof mol3d !== 'undefined' && mol3d.inited && mol3d.renderer) {
+        try {
+          mol3d.renderer.render(mol3d.scene, mol3d.camera);
+          const url = mol3d.renderer.domElement.toDataURL('image/png');
+          const lbl = mol3d.mode === 'atom'
+            ? `Mô hình Nguyên tử 3D: ${ATOM3D_DATA[mol3d.atomKey]?.sym || mol3d.atomKey} (Z = ${ATOM3D_DATA[mol3d.atomKey]?.Z || ''})`
+            : `Mô hình Phân tử 3D: ${MOL3D_DATA[mol3d.key]?.formula || mol3d.key}`;
+          snaps.push({ caption: lbl, url });
+        } catch (e) {}
+        return snaps;
       }
-      const { meta, details } = typeof getLiveContext === 'function' ? getLiveContext() : { meta: TAB_META[activeTab], details: '' };
-      const now = new Date().toLocaleString('vi-VN');
-      const body = document.getElementById('ai-report-body');
-      if (body) {
-        body.innerHTML = `
-          <div class="text-center border-b border-slate-300 pb-3 space-y-1">
-            <div class="font-extrabold uppercase text-base text-slate-900">PHIẾU BÁO CÁO THỰC HÀNH PHÒNG THÍ NGHIỆM ẢO</div>
-            <div class="text-slate-600">Hệ thống V-Lab 2026 • ${escapeHTML(meta.grade)} — ${escapeHTML(meta.title)}</div>
-            <div class="text-[11px] text-slate-500">Thời gian ghi nhận: ${now}</div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="p-3 rounded-lg border border-slate-300 bg-slate-50">
-              <div class="font-bold text-slate-800 mb-1">Công thức cốt lõi</div>
-              <div class="font-mono text-sm text-blue-700 font-bold">${escapeHTML(meta.formula)}</div>
-            </div>
-            <div class="p-3 rounded-lg border border-slate-300 bg-slate-50">
-              <div class="font-bold text-slate-800 mb-1">Thông số &amp; kết quả đo trực tiếp</div>
-              <div class="font-mono text-xs text-slate-800">${escapeHTML(details)}</div>
-            </div>
-          </div>
-          <div class="space-y-1.5">
-            <div class="font-bold text-slate-800">Mô tả mục tiêu thí nghiệm</div>
-            <p class="text-slate-700">${escapeHTML(VLAB_HERO_DESCS[activeTab] || '')}</p>
-          </div>
-          <div class="pt-4 border-t border-slate-200 grid grid-cols-2 gap-4 text-center text-[11px] text-slate-600">
-            <div><strong>Học sinh thực hiện</strong><br><br>........................................</div>
-            <div><strong>Nhận xét của Giáo viên</strong><br><br>........................................</div>
-          </div>
+
+      const sec = document.getElementById('tab-' + activeTab);
+      if (!sec) return snaps;
+      const canvases = Array.from(sec.querySelectorAll('canvas')).slice(0, 3);
+      canvases.forEach((cv, idx) => {
+        if (!cv || cv.width <= 0 || cv.height <= 0) return;
+        try {
+          const url = cv.toDataURL('image/png');
+          if (url && url.length > 100) {
+            snaps.push({ caption: captionMap[cv.id] || `Hình minh họa #${idx + 1}`, url });
+          }
+        } catch (e) {}
+      });
+      return snaps;
+    }
+
+    function vlabBuildReportTableHTML() {
+      const makeTbl = (headers, rows) => {
+        if (!rows || !rows.length) return '';
+        return `
+          <table class="text-[11px] font-mono text-center">
+            <thead><tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+            <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+          </table>
         `;
+      };
+
+      switch (activeTab) {
+        case 'freefall':
+          if (ff.rows.length) {
+            return makeTbl(['Mốc', 't (s)', 's (m)', 'v (m/s)', 'a (m/s²)'],
+              ff.rows.slice(0, 12).map((r, i) => [`#${i + 1}`, r.t.toFixed(2), r.s.toFixed(2), r.v.toFixed(2), r.a.toFixed(2)]));
+          }
+          break;
+        case 'projectile':
+          if (pj.history.length) {
+            return makeTbl(['Lần bắn', 'Góc α / v₀', 'Độ cao H (m)', 'Tầm xa L (m)', 'Thời gian T (s)'],
+              pj.history.map((r, i) => [`#${i + 1}`, `${r.ang}° / ${r.v0} m/s`, r.H.toFixed(1), r.L.toFixed(1), r.T.toFixed(2)]));
+          }
+          break;
+        case 'collision': {
+          const P = col.m1 * col.v1 + col.m2 * col.v2;
+          const KE = 0.5 * col.m1 * col.v1 * col.v1 + 0.5 * col.m2 * col.v2 * col.v2;
+          return makeTbl(['Thông số', 'Vật 1 (m₁)', 'Vật 2 (m₂)', 'Tổng P (kg·m/s)', 'Tổng W_đ (J)'], [
+            ['Hiện tại', `${col.m1} kg • v₁ = ${col.v1.toFixed(2)} m/s`, `${col.m2} kg • v₂ = ${col.v2.toFixed(2)} m/s`, P.toFixed(2), KE.toFixed(1)]
+          ]);
+        }
+        case 'pendulum':
+          if (pd.logs.length) {
+            return makeTbl(['Lần', 'Chiều dài l (m)', 'Góc α₀', 'Chu kì T_đo (s)', 'Gia tốc g_đo (m/s²)', 'Sai lệch'],
+              pd.logs.slice(0, 10).map((r, i) => [`#${pd.logs.length - i}`, r.l.toFixed(1), `${r.a0.toFixed(0)}°`, r.T.toFixed(3), r.gMeas.toFixed(2), `${r.err.toFixed(1)}%`]));
+          }
+          break;
+        case 'young':
+          if (yg.logs.length) {
+            return makeTbl(['Lần', 'a (mm) / D (m)', 'L (5i) (mm)', 'i_đo (mm)', 'λ_đo (nm)', 'Sai lệch'],
+              yg.logs.slice(0, 10).map((r, i) => [`#${yg.logs.length - i}`, `${r.a.toFixed(1)} / ${r.D.toFixed(1)}`, r.L5.toFixed(2), r.iMeas.toFixed(3), r.lamMeas.toFixed(1), `${r.err.toFixed(2)}%`]));
+          }
+          break;
+        case 'ohm':
+          if (ohm.logs.length) {
+            return makeTbl(['Lần', 'R_N (Ω)', 'Cường độ I (A)', 'Áp U_N (V)', 'Công suất P (W)', 'Hiệu suất H (%)'],
+              ohm.logs.slice(0, 10).map((r, i) => [`#${ohm.logs.length - i}`, Number.isFinite(r.Rn) ? r.Rn.toFixed(2) : '∞', r.I.toFixed(2), r.Un.toFixed(2), r.P.toFixed(1), `${r.H.toFixed(1)}%`]));
+          }
+          return makeTbl(['Phần tử', 'Điện trở R (Ω)', 'Dòng I (A)', 'Áp U (V)', 'Công suất P (W)'], [
+            ['R₁', ohm.R1.toFixed(1), ohm.I1.toFixed(2), ohm.U1.toFixed(2), (ohm.I1 * ohm.U1).toFixed(2)],
+            ['R₂', ohm.R2.toFixed(1), ohm.I2.toFixed(2), ohm.U2.toFixed(2), (ohm.I2 * ohm.U2).toFixed(2)],
+            ['Nội trở r', ohm.r.toFixed(1), ohm.I.toFixed(2), ohm.Ur.toFixed(2), ohm.Pr.toFixed(2)]
+          ]);
+        case 'gas':
+          if (gas.logs.length) {
+            return makeTbl(['TT', 'Áp suất p (atm)', 'Thể tích V (L)', 'Nhiệt độ T (K)', 'Tích p·V', 'Tỉ số pV/T'],
+              gas.logs.slice(0, 10).map((r, i) => [`#${gas.logs.length - i}`, r.p.toFixed(2), r.V.toFixed(2), r.T.toFixed(0), r.pV.toFixed(2), r.pVT.toFixed(4)]));
+          }
+          break;
+        case 'faraday':
+          if (far.logs.length) {
+            return makeTbl(['Lần', 'Chế độ', 'Số vòng N', 'B₀ (T)', 'ω (rad/s)', '|e_c|_max (V)', 'I_max (A)'],
+              far.logs.slice(0, 10).map((r, i) => [`#${far.logs.length - i}`, r.mode, r.N, r.B0.toFixed(1), r.spd.toFixed(1), r.ePeak.toFixed(2), r.iPeak.toFixed(2)]));
+          }
+          break;
+        case 'decay':
+          if (dec.logs.length) {
+            return makeTbl(['Mốc chu kì', 'N thực nghiệm', 'N lý thuyết', 'Đã phân rã ΔN', 'Độ phóng xạ H (Bq)', 'Sai lệch'],
+              dec.logs.map(r => [r.k === 0 ? '0' : `${r.k}T`, r.N, r.Ntheo.toFixed(1), r.dN, r.H.toFixed(1), `${r.err.toFixed(1)}%`]));
+          }
+          break;
+        case 'resonance':
+          if (res.logs.length) {
+            return makeTbl(['Lần', 'ω (rad/s)', 'Tỉ số ω/ω₀', 'Biên độ A_∞ (m)', 'Trễ pha φ (°)', 'Công suất P̄ (W)'],
+              res.logs.slice(0, 10).map((r, i) => [`#${res.logs.length - i}`, r.w.toFixed(2), r.ratio.toFixed(2), r.A.toFixed(2), `${r.phi.toFixed(1)}°`, r.Pavg.toFixed(2)]));
+          }
+          break;
+        case 'photoelectric':
+          if (pe.logs.length) {
+            return makeTbl(['Lần', 'Kim loại', 'λ (nm)', 'f (10¹⁴Hz)', 'U_h (V)', 'K_max (eV)'],
+              pe.logs.slice(0, 10).map((r, i) => [`#${pe.logs.length - i}`, r.metal, r.lam, r.f14.toFixed(2), r.Uh.toFixed(2), r.K.toFixed(2)]));
+          }
+          break;
+        case 'michelson':
+          if (mc.logs.length) {
+            return makeTbl(['Lần', 'Chế độ', 'Thông số (Δd / P)', 'Số vân ΔN', 'Kết quả đo', 'Sai lệch'],
+              mc.logs.slice(0, 10).map((r, i) => [`#${mc.logs.length - i}`, r.label, r.inputTxt, r.dN.toFixed(2), r.resultTxt, `${r.err.toFixed(2)}%`]));
+          }
+          break;
+        case 'lorentz':
+          if (lor.logs.length) {
+            return makeTbl(['Hạt', 'U (kV) / B (T)', 'Vết đập 2R (cm)', 'm_đo (u)', 'Tỉ số m/q (u/e)'],
+              lor.logs.slice(0, 10).map(r => [r.lbl, `${r.U.toFixed(1)} / ${r.B.toFixed(2)}`, r.Dcm.toFixed(2), r.mMeasU < 0.01 ? r.mMeasU.toFixed(5) : r.mMeasU.toFixed(2), r.mq < 0.01 ? r.mq.toFixed(5) : r.mq.toFixed(2)]));
+          }
+          break;
+        case 'aivision': {
+          const d = AI_DEMOS[aiV.mode];
+          return makeTbl(['Bài đo AI Vision', 'Kết quả đo được', 'Sai số δ (%)', 'Hệ số khớp R²', 'Độ tin cậy CV'], [
+            [d.name, d.result, d.err, d.r2, d.conf]
+          ]);
+        }
+        case 'chem-titration':
+          if (ct.logs.length) {
+            return makeTbl(['Lần', 'V_NaOH (mL)', 'pH', '[H⁺] (M)', 'Màu chỉ thị', 'Giai đoạn'],
+              ct.logs.slice(0, 10).map((r, i) => [`#${ct.logs.length - i}`, r.v.toFixed(2), r.ph.toFixed(2), r.hStr, r.colName, r.stage]));
+          }
+          break;
+        case 'chem-kinetics':
+          if (ck.logs.length) {
+            return makeTbl(['Lần', 'Điều kiện', 'Nhiệt độ T (K)', 't₅₀% (s)', 'Va chạm hiệu quả', 'Hiệu suất'],
+              ck.logs.slice(0, 10).map((r, i) => [`#${ck.logs.length - i}`, r.cond, r.T, r.t50 ? r.t50.toFixed(1) : '--', `${r.effPct.toFixed(1)}%`, `${r.yldPct.toFixed(0)}%`]));
+          }
+          break;
+        case 'chem-electrochem':
+          if (ce.logs.length) {
+            return makeTbl(['Pin (Anode→Cathode)', 'C_A / C_C (M)', 'E° chuẩn (V)', 'E Nernst (V)', 'ΔG (kJ/mol)'],
+              ce.logs.slice(0, 10).map(r => [r.pin, r.conc, r.E0.toFixed(2), r.E.toFixed(3), r.dG.toFixed(1)]));
+          }
+          break;
+        case 'chem-3d':
+          if (mol3d.mode === 'atom') {
+            const a = ATOM3D_DATA[mol3d.atomKey];
+            const sh = mol3dCalcShellsForE(a.shells, a.Z, mol3d.charge);
+            return makeTbl(['Nguyên tố', 'Số hiệu Z', 'NTK (amu)', 'Độ âm điện χ', 'Phân bố lớp e', 'Cấu hình gốc'], [
+              [`${a.sym} (${a.name})`, a.Z, a.mass, a.en !== null ? a.en.toFixed(2) : '--', sh.join(' / ') || '0', a.config]
+            ]);
+          } else {
+            const m = MOL3D_DATA[mol3d.key];
+            return makeTbl(['Công thức', 'Khối lượng M', 'Lai hóa', 'Tính phân cực', 'Hình học VSEPR'], [
+              [m.formula, m.M, m.hyb, m.polar, m.geom]
+            ]);
+          }
+        case 'challenges': {
+          const rows = [1, 2, 3, 4, 5, 6].map(i => [
+            `Nhiệm vụ ${i}`, CH_MISSION_NAMES[i], '★'.repeat(chState.stars[i] || 0) + '☆'.repeat(3 - (chState.stars[i] || 0)), `${chState.stars[i] || 0} / 3`
+          ]);
+          const tot = Object.values(chState.stars).reduce((a, b) => a + b, 0);
+          rows.push(['<strong>TỔNG CỘNG</strong>', `XP: ${chState.xp} • Chuỗi: ${chState.streak}`, `<strong>${tot} / 18 ★</strong>`, `${Math.round((tot / 18) * 100)}%`]);
+          return makeTbl(['STT', 'Tên Nhiệm vụ Thực hành', 'Thành tích', 'Tỉ lệ'], rows);
+        }
+        case 'curriculum': {
+          const b = PHYS_DB[currState.idx];
+          return makeTbl(['Công thức / Biểu thức', 'Ý nghĩa & Đơn vị SI'], b.formulas.map(f => [f.eq, f.desc]));
+        }
+        case 'chem-curriculum': {
+          const it = CHEM_DB[chemState.idx];
+          return makeTbl(['Phương trình / Công thức Hóa học', 'Ý nghĩa trọng tâm'], it.formulas.map(f => [f.eq, f.desc]));
+        }
       }
+
+      // Mặc định nếu người dùng chưa nhấn Ghi vào bảng: hiển thị trạng thái đo tức thời
+      const { meta, details } = typeof getLiveContext === 'function' ? getLiveContext() : { meta: TAB_META[activeTab], details: '' };
+      return makeTbl(['Phân hệ', 'Công thức chuẩn', 'Số liệu đo trực tiếp hiện tại'], [
+        [escapeHTML(meta.title), escapeHTML(meta.formula), escapeHTML(details)]
+      ]);
+    }
+
+    function vlabRenderReportBody() {
+      const body = document.getElementById('ai-report-body');
+      if (!body) return;
+      const { meta, details } = typeof getLiveContext === 'function' ? getLiveContext() : { meta: TAB_META[activeTab], details: '' };
+      const m = vlabReportState.meta;
+      const showImg   = !!document.getElementById('rpt-opt-img')?.checked;
+      const showTable = !!document.getElementById('rpt-opt-table')?.checked;
+      const showAI    = !!document.getElementById('rpt-opt-ai')?.checked;
+      const showSign  = !!document.getElementById('rpt-opt-sign')?.checked;
+
+      const snaps = vlabReportState.snapshots;
+      const snapHtml = (showImg && snaps.length) ? `
+        <div class="rpt-avoid-break space-y-2">
+          <div class="font-bold text-slate-900 text-xs uppercase border-l-4 border-blue-600 pl-2">II. Hình ảnh Thí nghiệm &amp; Đồ thị ghi nhận trực tiếp</div>
+          <div class="grid grid-cols-1 ${snaps.length >= 2 ? 'sm:grid-cols-2' : ''} gap-3">
+            ${snaps.map((s, idx) => `
+              <figure class="border border-slate-300 rounded-lg overflow-hidden bg-slate-50 ${snaps.length === 3 && idx === 0 ? 'sm:col-span-2' : ''}">
+                <img src="${s.url}" alt="${escapeHTML(s.caption)}" class="w-full max-h-[240px] object-contain bg-white mx-auto block" />
+                <figcaption class="px-2.5 py-1 text-[10px] text-center font-medium text-slate-600 border-t border-slate-200 bg-slate-50">Hình ${idx + 1}: ${escapeHTML(s.caption)}</figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const tableHtml = showTable ? `
+        <div class="rpt-avoid-break space-y-2">
+          <div class="font-bold text-slate-900 text-xs uppercase border-l-4 border-emerald-600 pl-2">III. Bảng số liệu &amp; Kết quả thực nghiệm</div>
+          <div class="overflow-x-auto">${vlabBuildReportTableHTML()}</div>
+        </div>
+      ` : '';
+
+      const aiRaw = typeof aiAnalyzeLive === 'function' ? aiAnalyzeLive() : details;
+      const aiFormatted = escapeHTML(aiRaw)
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-slate-900">$1</strong>')
+        .replace(/\n/g, '<br>');
+
+      const aiHtml = showAI ? `
+        <div class="rpt-avoid-break space-y-1.5">
+          <div class="font-bold text-slate-900 text-xs uppercase border-l-4 border-violet-600 pl-2">IV. Nhận xét &amp; Phân tích Khoa học (V-Lab AI)</div>
+          <div class="p-3 rounded-lg border border-slate-300 bg-slate-50 text-slate-800 leading-relaxed">${aiFormatted}</div>
+        </div>
+      ` : '';
+
+      const savedNote = vlabLoadConclusion();
+      const signHtml = showSign ? `
+        <div class="rpt-avoid-break pt-4 border-t border-slate-300 grid grid-cols-3 gap-4 text-center text-[11px] text-slate-700">
+          <div class="space-y-1">
+            <div class="font-bold uppercase">Học sinh thực hiện</div>
+            <div class="text-[10px] italic text-slate-500">(Ký và ghi rõ họ tên)</div>
+            <div class="h-12"></div>
+            <div id="rpt-out-sign-student" class="font-semibold text-slate-900">${escapeHTML(m.name || '........................................')}</div>
+          </div>
+          <div class="border border-slate-300 rounded-lg p-2.5 flex flex-col justify-between bg-slate-50">
+            <div class="font-bold uppercase text-slate-800">Đánh giá / Điểm số</div>
+            <div class="text-2xl font-mono font-extrabold text-slate-300 py-2">...... / 10</div>
+            <div class="text-[10px] text-slate-500">Xếp loại: Đạt / Tốt / Xuất sắc</div>
+          </div>
+          <div class="space-y-1">
+            <div class="font-bold uppercase">Giáo viên hướng dẫn</div>
+            <div class="text-[10px] italic text-slate-500">(Nhận xét và ký tên)</div>
+            <div class="h-12"></div>
+            <div id="rpt-out-sign-teacher" class="font-semibold text-slate-900">${escapeHTML(m.teacher || '........................................')}</div>
+          </div>
+        </div>
+      ` : '';
+
+      body.innerHTML = `
+        <!-- Quốc hiệu / Tiêu đề chuẩn Phiếu Thực hành THPT -->
+        <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b-2 border-slate-800 text-[11px]">
+          <div>
+            <div id="rpt-out-school" class="font-extrabold uppercase text-slate-900">${escapeHTML(m.school ? m.school.toUpperCase() : 'TRƯỜNG THPT .................................')}</div>
+            <div class="text-slate-600 font-semibold">Tổ Chuyên môn Vật lí – Hóa học</div>
+          </div>
+          <div class="text-right font-mono text-[10px] text-slate-600">
+            <div class="font-bold text-blue-700">V-LAB 2026 • MÃ PHIẾU: ${vlabReportState.reportCode}</div>
+            <div>Thời gian: ${vlabReportState.timestamp}</div>
+          </div>
+        </div>
+
+        <div class="text-center space-y-1 py-1">
+          <div class="font-extrabold uppercase text-base sm:text-lg tracking-wide text-slate-900">PHIẾU BÁO CÁO THỰC HÀNH THÍ NGHIỆM</div>
+          <div class="text-xs font-bold text-blue-700">${escapeHTML(meta.grade)} — ${escapeHTML(meta.title)}</div>
+        </div>
+
+        <!-- Thông tin Học sinh -->
+        <div class="grid grid-cols-2 gap-x-6 gap-y-1.5 p-3 rounded-lg bg-slate-50 border border-slate-300 text-xs">
+          <div><span class="font-bold text-slate-700">Họ và tên:</span> <span id="rpt-out-name" class="text-slate-900">${escapeHTML(m.name || '........................................')}</span></div>
+          <div><span class="font-bold text-slate-700">Lớp / Nhóm:</span> <span id="rpt-out-class" class="text-slate-900">${escapeHTML(m.cls || '....................')}</span></div>
+          <div><span class="font-bold text-slate-700">Giáo viên:</span> <span id="rpt-out-teacher" class="text-slate-900">${escapeHTML(m.teacher || '........................................')}</span></div>
+          <div><span class="font-bold text-slate-700">Công thức chuẩn:</span> <span class="font-mono font-bold text-blue-700">${escapeHTML(meta.formula)}</span></div>
+        </div>
+
+        <!-- Mục I: Mục tiêu & Thông số -->
+        <div class="rpt-avoid-break space-y-1.5">
+          <div class="font-bold text-slate-900 text-xs uppercase border-l-4 border-slate-700 pl-2">I. Mục tiêu thí nghiệm &amp; Trạng thái cài đặt</div>
+          <p class="text-slate-700">${escapeHTML(VLAB_HERO_DESCS[activeTab] || meta.title)}</p>
+          <div class="p-2.5 rounded-lg border border-slate-300 bg-white font-mono text-[11px] text-slate-800">
+            <strong>Thông số đọc trực tiếp:</strong> ${escapeHTML(details)}
+          </div>
+        </div>
+
+        ${snapHtml}
+        ${tableHtml}
+        ${aiHtml}
+
+        <!-- Mục V: Kết luận & Tự đánh giá của học sinh -->
+        <div class="rpt-avoid-break space-y-1.5">
+          <div class="font-bold text-slate-900 text-xs uppercase border-l-4 border-amber-500 pl-2">V. Kết luận &amp; Đánh giá sai số của Học sinh</div>
+          <textarea oninput="vlabSaveConclusion(this.value)" rows="3" placeholder="Ghi kết luận thí nghiệm, nguyên nhân gây sai số hoặc bài học rút ra của em (sẽ hiển thị sạch sẽ khi In PDF / Tải Word)..." class="no-print w-full p-2.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-900 outline-none focus:border-blue-500">${escapeHTML(savedNote)}</textarea>
+          <div id="rpt-concl-print" class="report-print-only p-2.5 rounded-lg border border-slate-300 min-h-[54px] text-slate-800">${savedNote ? escapeHTML(savedNote).replace(/\n/g, '<br>') : '<span class="text-slate-400">........................................................................................................................................</span>'}</div>
+        </div>
+
+        ${signHtml}
+      `;
+    }
+
+    function vlabRefreshReport() {
+      vlabReportState.snapshots = vlabCaptureTabCanvases();
+      vlabReportState.timestamp = new Date().toLocaleString('vi-VN');
+      if (!vlabReportState.reportCode) {
+        vlabReportState.reportCode = 'VL26-' + String(Math.floor(1000 + Math.random() * 9000));
+      }
+      vlabRenderReportBody();
+      showToast('Đã cập nhật ảnh chụp & số liệu mới nhất vào Phiếu A4!', 'success');
+    }
+
+    function vlabOpenQuickReport() {
+      vlabLoadReportMeta();
+      vlabReportState.snapshots = vlabCaptureTabCanvases();
+      vlabReportState.timestamp = new Date().toLocaleString('vi-VN');
+      vlabReportState.reportCode = 'VL26-' + String(Math.floor(1000 + Math.random() * 9000));
+      vlabRenderReportBody();
       document.getElementById('ai-report-modal')?.classList.remove('hidden');
     }
+
+    function vlabExportReportWord() {
+      const bodyEl = document.getElementById('ai-report-body');
+      if (!bodyEl) return;
+      const clone = bodyEl.cloneNode(true);
+      clone.querySelectorAll('.no-print').forEach(el => el.remove());
+      clone.querySelectorAll('.report-print-only').forEach(el => { el.style.display = 'block'; });
+      const { meta } = typeof getLiveContext === 'function' ? getLiveContext() : { meta: TAB_META[activeTab] };
+      const docHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="utf-8" />
+  <title>Phieu Bao Cao Thuc Hanh - ${escapeHTML(meta.title)}</title>
+  <style>
+    body { font-family: "Times New Roman", Arial, sans-serif; font-size: 12pt; color: #0f172a; line-height: 1.45; }
+    table { border-collapse: collapse; width: 100%; margin: 8pt 0; font-size: 10.5pt; }
+    th, td { border: 1px solid #64748b; padding: 4pt 6pt; text-align: center; }
+    th { background: #e2e8f0; font-weight: bold; }
+    img { max-width: 100%; height: auto; border: 1px solid #cbd5e1; margin: 4pt 0; }
+  </style>
+</head>
+<body>${clone.innerHTML}</body>
+</html>`;
+      const blob = new Blob(['\uFEFF' + docHtml], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `PhieuBaoCao_VLab2026_${activeTab}.doc`;
+      a.click();
+      showToast('Đã tải xuống Phiếu Báo cáo Word (.doc)! Mở trực tiếp bằng MS Word hoặc Google Docs.', 'success');
+    }
+
+    function vlabCopyReportText() {
+      const { meta, details } = typeof getLiveContext === 'function' ? getLiveContext() : { meta: TAB_META[activeTab], details: '' };
+      const m = vlabReportState.meta;
+      const aiRaw = typeof aiAnalyzeLive === 'function' ? aiAnalyzeLive().replace(/\*\*/g, '') : '';
+      const note = vlabLoadConclusion();
+      const text = [
+        `PHIẾU BÁO CÁO THỰC HÀNH V-LAB 2026 (${vlabReportState.reportCode})`,
+        `Bài thực hành: ${meta.grade} — ${meta.title}`,
+        `Học sinh: ${m.name || '(Chưa nhập)'} | Lớp/Nhóm: ${m.cls || '(Chưa nhập)'} | Trường: ${m.school || '(Chưa nhập)'}`,
+        `Thời gian: ${vlabReportState.timestamp}`,
+        `Công thức: ${meta.formula}`,
+        `Thông số đo trực tiếp: ${details}`,
+        aiRaw ? `\nNhận xét AI:\n${aiRaw}` : '',
+        note ? `\nKết luận của học sinh:\n${note}` : ''
+      ].filter(Boolean).join('\n');
+      navigator.clipboard?.writeText(text).then(() => {
+        showToast('Đã sao chép toàn bộ nội dung Phiếu Báo cáo!', 'success');
+      }).catch(() => showToast('Không thể sao chép tự động.', 'info'));
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') aiCloseReportModal();
+    });
 
     function vlabExportQuickCSV() {
       if (activeTab === 'freefall' && typeof ffExportCSV === 'function') { ffExportCSV(); return; }
