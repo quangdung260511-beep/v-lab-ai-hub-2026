@@ -129,6 +129,60 @@
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
     }
 
+    /* Trang chủ (Home Dashboard) – Luminous Textbook */
+    .vlab-home-hero {
+      background: linear-gradient(125deg, #0F6B7A 0%, #1C5DB5 56%, #2563EB 100%) !important;
+      box-shadow: 0 14px 32px -10px rgba(28, 93, 181, 0.42) !important;
+      color: #FFFFFF !important;
+    }
+    .vlab-home-hero h1,
+    .vlab-home-hero h2,
+    .vlab-home-hero p,
+    .vlab-home-hero .vlab-hh-txt {
+      color: #FFFFFF !important;
+    }
+    .vlab-home-hero .vlab-hh-sub {
+      color: #E0F2FE !important;
+    }
+    .vlab-home-hero .vlab-hh-badge {
+      background: #FBBF24 !important;
+      color: #78350F !important;
+      font-weight: 800;
+    }
+    .vlab-home-hero .vlab-hh-cta-primary {
+      background: #FFFFFF !important;
+      color: #1D4ED8 !important;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+    }
+    .vlab-home-hero .vlab-hh-cta-primary:hover {
+      background: #F0F9FF !important;
+    }
+    .vlab-home-hero .vlab-hh-cta-glass {
+      background: rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(255, 255, 255, 0.34) !important;
+      color: #FFFFFF !important;
+      backdrop-filter: blur(6px);
+    }
+    .vlab-home-hero .vlab-hh-cta-glass:hover {
+      background: rgba(255, 255, 255, 0.26) !important;
+    }
+    .vlab-home-hero .vlab-hh-stat-pill {
+      background: rgba(255, 255, 255, 0.14) !important;
+      border: 1px solid rgba(255, 255, 255, 0.24) !important;
+      color: #FFFFFF !important;
+    }
+    .vlab-home-card {
+      background: #FFFFFF !important;
+      border: 1px solid var(--border-soft) !important;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .vlab-home-card:hover {
+      transform: translateY(-2px);
+      border-color: #93C5FD !important;
+      box-shadow: 0 12px 24px -10px rgba(37, 99, 235, 0.18), 0 2px 6px rgba(15, 23, 42, 0.05) !important;
+    }
+
     /* Banner tiêu đề Hero Card ở đầu workspace */
     #vlab-hero-card {
       background: linear-gradient(105deg, #FFFFFF 0%, #F7FBFF 62%, #FFFDF5 100%) !important;
@@ -659,7 +713,7 @@
     <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-[264px] border-r overflow-y-auto p-3.5 flex flex-col gap-3 transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
 
       <!-- Thẻ Thương Hiệu V-Lab 2026 & Tiến Độ Khám Phá -->
-      <div class="vlab-brand-card rounded-2xl p-3.5 space-y-3 shrink-0">
+      <div onclick="selectTab('home')" title="Quay về Trang chủ V-Lab 2026" class="vlab-brand-card rounded-2xl p-3.5 space-y-3 shrink-0 cursor-pointer hover:brightness-105 transition">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-xl bg-white/20 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1">
@@ -674,10 +728,10 @@
         </div>
         <div class="flex items-center justify-between gap-2 text-[11px]">
           <span class="vlab-brand-badge inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] shadow-sm">★ Khởi nghiệp 2026</span>
-          <span id="nav-progress-txt" class="font-mono font-bold text-[11px] text-sky-100">1/22 (5%)</span>
+          <span id="nav-progress-txt" class="font-mono font-bold text-[11px] text-sky-100">0/22 (0%)</span>
         </div>
         <div class="h-1.5 bg-white/25 rounded-full overflow-hidden">
-          <div id="nav-progress-bar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 5%"></div>
+          <div id="nav-progress-bar" class="h-full bg-amber-400 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
@@ -688,6 +742,17 @@
           <input id="nav-search" type="text" placeholder="Tìm thí nghiệm, lý thuyết..." oninput="navFilterSidebar()" class="w-full bg-white border border-slate-200 focus:border-blue-500 rounded-xl pl-8 pr-7 py-2 text-xs text-slate-800 placeholder-slate-400 outline-none transition shadow-sm" />
           <button id="nav-search-clear" onclick="navClearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-800 text-xs font-bold px-1" title="Xóa tìm kiếm">✕</button>
         </div>
+      </div>
+
+      <!-- TRANG CHỦ TỔNG QUAN -->
+      <div class="nav-group pb-2 border-b border-slate-800/80">
+        <button onclick="selectTab('home')" id="nav-home" data-search="trang chu tong quan home gioi thieu dashboard vlab 2026" class="nav-item nav-item-active w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold text-slate-200 hover:bg-navy-800 border border-transparent flex items-center justify-between gap-2">
+          <span class="flex items-center gap-2 min-w-0">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.1"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg>
+            <span class="truncate">Trang chủ • Tổng quan</span>
+          </span>
+          <span class="px-1.5 py-0.5 text-[9px] rounded bg-cyan-500/20 text-cyan-300 font-mono font-bold shrink-0">HOME</span>
+        </button>
       </div>
 
       <!-- THƯ VIỆN CHƯƠNG TRÌNH SGK VẬT LÍ 2026 -->
@@ -715,7 +780,7 @@
           </span>
         </button>
         <div id="nav-body-g10" class="space-y-1">
-          <button onclick="selectTab('freefall')" id="nav-freefall" data-search="1 roi tu do ong newton lop 10 co hoc gia toc g" class="nav-item nav-item-active w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-navy-800 border border-transparent flex items-center justify-between gap-1.5">
+          <button onclick="selectTab('freefall')" id="nav-freefall" data-search="1 roi tu do ong newton lop 10 co hoc gia toc g" class="nav-item w-full text-left px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-navy-800 border border-transparent flex items-center justify-between gap-1.5">
             <span class="flex items-center gap-2 min-w-0"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span><span class="truncate">1. Rơi tự do &amp; Ống Newton</span></span>
             <span class="flex items-center gap-1 shrink-0"><span class="px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-300 text-[8px] font-mono font-bold">PRO</span><span class="nav-check hidden text-emerald-400 text-[10px] font-bold">✓</span></span>
           </button>
@@ -902,9 +967,9 @@
             <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
           <div class="hidden md:flex items-center gap-1.5 text-xs sm:text-[13px] min-w-0 truncate">
-            <span id="header-grade-badge" class="font-semibold text-slate-500 shrink-0">Lớp 10</span>
+            <span id="header-grade-badge" class="font-semibold text-slate-500 shrink-0">Trang chủ</span>
             <span class="text-slate-300">/</span>
-            <span id="header-exp-title" class="font-bold text-slate-800 truncate">1. Rơi tự do &amp; Ống Newton</span>
+            <span id="header-exp-title" class="font-bold text-slate-800 truncate">Tổng quan V-Lab 2026</span>
           </div>
         </div>
 
@@ -932,7 +997,7 @@
       <main class="flex-1 min-w-0 p-3.5 sm:p-5 lg:p-6 space-y-4 overflow-x-hidden">
 
         <!-- Dynamic Hero Banner Card (Luôn hiển thị trọn vẹn, không bao giờ bị khuyết chữ) -->
-        <div id="vlab-hero-card" class="rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div id="vlab-hero-card" class="hidden rounded-2xl px-5 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div class="min-w-0 space-y-1">
             <h1 id="vlab-hero-title" class="text-lg sm:text-xl font-extrabold uppercase tracking-tight text-blue-700 leading-snug">1. RƠI TỰ DO &amp; ỐNG NEWTON</h1>
             <p id="vlab-hero-desc" class="text-xs sm:text-[13px] text-slate-600 leading-relaxed">Quan sát bi thép và lông vũ rơi trong các môi trường hành tinh và ống chân không Newton.</p>
@@ -945,9 +1010,257 @@
         </div>
 
       <!-- ======================================================= -->
+      <!-- 0. TRANG CHỦ TỔNG QUAN (HOME DASHBOARD V-LAB 2026)      -->
+      <!-- ======================================================= -->
+      <section id="tab-home" class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-4">
+
+        <!-- A. HERO BANNER CHÍNH -->
+        <div class="xl:col-span-12 vlab-home-hero rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+            <div class="lg:col-span-8 space-y-3.5">
+              <div class="flex flex-wrap items-center gap-2 text-[11px]">
+                <span class="vlab-hh-badge inline-flex items-center gap-1 px-3 py-1 rounded-full shadow-sm">★ Cuộc thi Học sinh với ý tưởng khởi nghiệp 2026</span>
+                <span class="vlab-hh-stat-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full font-mono text-[10px]">GDPT 2018 • Vật Lí &amp; Hóa Học 10 – 11 – 12</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight leading-tight">
+                V-Lab 2026 — Phòng Thí Nghiệm Ảo<br class="hidden sm:inline" /> Tích Hợp AI &amp; Mô Phỏng 3D THPT
+              </h1>
+              <p class="vlab-hh-sub text-xs sm:text-sm leading-relaxed max-w-2xl">
+                Thực hành 16 thí nghiệm mô phỏng định lượng thời gian thực, xoay 360° Studio 45 phân tử &amp; 118 nguyên tử 3D, phân tích video thí nghiệm bằng AI Computer Vision, trò chuyện cùng Trợ lý AI song hành và xuất Phiếu Báo cáo A4/Word chỉ bằng 1 chạm.
+              </p>
+
+              <!-- 3 Nút hành động chính -->
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button onclick="selectTab('freefall')" class="vlab-hh-cta-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm flex items-center gap-2 transition">
+                  <span>🚀</span><span>Bắt đầu Thí nghiệm đầu tiên</span>
+                </button>
+                <button onclick="selectTab('chem-3d')" class="vlab-hh-cta-glass px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                  <span>⚛️</span><span>Mở Studio 3D (118 Nguyên tử)</span>
+                </button>
+                <button onclick="selectTab('challenges')" class="vlab-hh-cta-glass px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                  <span>🏆</span><span>Thử thách 18★</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cột phải trong Hero: 4 Con số nổi bật + Thanh tìm nhanh -->
+            <div class="lg:col-span-4 space-y-2.5">
+              <div class="grid grid-cols-2 gap-2 text-left">
+                <div class="vlab-hh-stat-pill rounded-2xl p-3">
+                  <div class="font-mono text-xl font-extrabold leading-none">22</div>
+                  <div class="vlab-hh-sub text-[11px] mt-1">Phân hệ tương tác PRO</div>
+                </div>
+                <div class="vlab-hh-stat-pill rounded-2xl p-3">
+                  <div class="font-mono text-xl font-extrabold leading-none">45 + 118</div>
+                  <div class="vlab-hh-sub text-[11px] mt-1">Phân tử &amp; Nguyên tử 3D</div>
+                </div>
+                <div class="vlab-hh-stat-pill rounded-2xl p-3">
+                  <div class="font-mono text-xl font-extrabold leading-none">45 bài</div>
+                  <div class="vlab-hh-sub text-[11px] mt-1">SGK 27 Lý + 18 Hóa</div>
+                </div>
+                <div class="vlab-hh-stat-pill rounded-2xl p-3">
+                  <div class="font-mono text-xl font-extrabold leading-none">100%</div>
+                  <div class="vlab-hh-sub text-[11px] mt-1">Chạy mượt không cần cài</div>
+                </div>
+              </div>
+              <div class="relative">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+                <input id="home-search" type="text" placeholder="Tìm nhanh thí nghiệm (VD: Faraday, pH, 3D, Ôm)..." oninput="homeRenderGrid()" class="w-full rounded-xl pl-9 pr-3 py-2.5 text-xs shadow-md outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- B. 4 THẺ THỐNG KÊ TIẾN ĐỘ HỌC TẬP TRỰC TIẾP -->
+        <div class="xl:col-span-12 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="glass-card rounded-xl p-3 text-center">
+            <div class="text-[11px] text-slate-400 font-semibold">Tiến độ khám phá</div>
+            <div id="home-kpi-visited" class="font-mono text-base sm:text-lg font-extrabold text-cyan-400 mt-0.5">0 / 22 (0%)</div>
+            <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden mt-2">
+              <div id="home-kpi-visited-bar" class="h-full bg-cyan-400 transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-3 text-center">
+            <div class="text-[11px] text-slate-400 font-semibold">Lý thuyết SGK 2026</div>
+            <div id="home-kpi-sgk" class="font-mono text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">1/27 Lý • 1/18 Hóa</div>
+            <div class="text-[10px] text-slate-500 mt-1">Đầy đủ 5 phần + mô phỏng riêng</div>
+          </div>
+          <div class="glass-card rounded-xl p-3 text-center">
+            <div class="text-[11px] text-slate-400 font-semibold">Thành tích Thử thách</div>
+            <div id="home-kpi-stars" class="font-mono text-base sm:text-lg font-extrabold text-amber-400 mt-0.5">0 / 18 ★ • 0 XP</div>
+            <div id="home-kpi-rank" class="text-[10px] text-slate-500 mt-1">Danh hiệu: Tập sự STEM</div>
+          </div>
+          <div class="glass-card rounded-xl p-3 text-center">
+            <div class="text-[11px] text-slate-400 font-semibold">Trợ lý &amp; Báo cáo PRO</div>
+            <div class="font-mono text-base sm:text-lg font-extrabold text-rose-400 mt-0.5">AI • Giọng nói • A4</div>
+            <div class="text-[10px] text-slate-500 mt-1">Xuất PDF, Word (.doc) &amp; CSV</div>
+          </div>
+        </div>
+
+        <!-- C. 4 TRỤ CỘT ĐỘT PHÁ CỦA V-LAB 2026 -->
+        <div class="xl:col-span-12 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+          <button onclick="selectTab('aivision')" class="vlab-home-card rounded-2xl p-4 text-left flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-violet-500/15 border border-violet-500/35 flex items-center justify-center text-lg">🎥</span>
+                <span class="px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 font-mono text-[10px] font-bold">CORE AI</span>
+              </div>
+              <div class="font-extrabold text-sm text-white">AI Vision Phân tích Video</div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">Bám vật thể thực từ video/camera, vẽ đồ thị hồi quy tự động và đối chiếu lý thuyết.</p>
+            </div>
+            <div class="text-[11px] font-bold text-violet-400">Mở phân hệ AI Vision →</div>
+          </button>
+
+          <button onclick="selectTab('chem-3d')" class="vlab-home-card rounded-2xl p-4 text-left flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-fuchsia-500/15 border border-fuchsia-500/35 flex items-center justify-center text-lg">⚛️</span>
+                <span class="px-2 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-300 font-mono text-[10px] font-bold">THREE.JS 3D</span>
+              </div>
+              <div class="font-extrabold text-sm text-white">Studio Phân tử &amp; Nguyên tử 3D</div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">Xoay 360° 45 phân tử VSEPR có cặp e tự do &amp; 118 nguyên tố tạo Ion, Đồng vị trực tiếp.</p>
+            </div>
+            <div class="text-[11px] font-bold text-fuchsia-400">Khám phá Studio 3D →</div>
+          </button>
+
+          <button onclick="selectTab('challenges')" class="vlab-home-card rounded-2xl p-4 text-left flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-lg">🏆</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-mono text-[10px] font-bold">GAMIFICATION</span>
+              </div>
+              <div class="font-extrabold text-sm text-white">Đấu trường Thử thách 18★</div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">6 nhiệm vụ thực hành Lý – Hóa có chấm điểm 3 sao, chuỗi thắng Streak và mở khóa danh hiệu.</p>
+            </div>
+            <div class="text-[11px] font-bold text-amber-400">Chinh phục 6 nhiệm vụ →</div>
+          </button>
+
+          <div class="vlab-home-card rounded-2xl p-4 text-left flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/35 flex items-center justify-center text-lg">📚</span>
+                <span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-mono text-[10px] font-bold">SGK 2026</span>
+              </div>
+              <div class="font-extrabold text-sm text-white">Thư viện 45 Bài SGK 10–11–12</div>
+              <p class="text-[11px] text-slate-400 leading-relaxed">Kiến thức chia 5 phần khoa học, thí nghiệm minh họa riêng cho từng bài và trắc nghiệm 4 đáp án.</p>
+            </div>
+            <div class="flex items-center gap-2 text-[11px]">
+              <button onclick="selectTab('curriculum')" class="flex-1 py-1.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 border border-sky-500/40 font-bold transition">27 bài Lý</button>
+              <button onclick="selectTab('chem-curriculum')" class="flex-1 py-1.5 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 border border-teal-500/40 font-bold transition">18 bài Hóa</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- D. DANH MỤC KHÁM PHÁ TOÀN BỘ 22 PHÂN HỆ (CÓ LỌC THEO LỚP / MÔN) -->
+        <div class="xl:col-span-8 glass-card rounded-2xl p-4 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-cyan-400"></span>
+                Kho Thí Nghiệm &amp; Phân Hệ Học Tập (22 Mô-đun)
+              </h2>
+              <p class="text-[11px] text-slate-400">Chọn lớp hoặc môn để lọc nhanh, nhấp vào bất kỳ thẻ nào để bắt đầu thực hành ngay</p>
+            </div>
+            <span id="home-grid-count" class="font-mono text-[11px] px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/35 font-bold">22 phân hệ</span>
+          </div>
+
+          <!-- Bộ lọc phân loại -->
+          <div id="home-cat-bar" class="flex flex-wrap gap-1.5 text-[11px]">
+            <button onclick="homeSetCat('all')" id="home-cat-all" class="home-cat-btn px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 font-bold transition">Tất cả (22)</button>
+            <button onclick="homeSetCat('p10')" id="home-cat-p10" class="home-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">Vật lí 10</button>
+            <button onclick="homeSetCat('p11')" id="home-cat-p11" class="home-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">Vật lí 11</button>
+            <button onclick="homeSetCat('p12')" id="home-cat-p12" class="home-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">Vật lí 12</button>
+            <button onclick="homeSetCat('uni')" id="home-cat-uni" class="home-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">Đại học</button>
+            <button onclick="homeSetCat('chem')" id="home-cat-chem" class="home-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">Hóa học</button>
+            <button onclick="homeSetCat('special')" id="home-cat-special" class="home-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition">AI • 3D • Game • SGK</button>
+          </div>
+
+          <!-- Lưới thẻ động render bằng JS -->
+          <div id="home-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- E. CỘT PHẢI: LỘ TRÌNH ÔN TẬP + CÔNG CỤ THÔNG MINH + THÔNG TIN DỰ ÁN -->
+        <div class="xl:col-span-4 flex flex-col gap-3.5">
+          <!-- Lộ trình học nhanh theo khối lớp -->
+          <div class="glass-card rounded-2xl p-4 space-y-2.5 text-xs">
+            <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span class="w-1.5 h-4 rounded-full bg-emerald-400"></span>
+              Lộ trình Thực hành Gợi ý
+            </h3>
+            <div class="space-y-2">
+              <button onclick="homeStartPathway('10')" class="w-full p-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-left transition flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-cyan-300">Khối 10 • Nền tảng Cơ học &amp; Động hóa</div>
+                  <div class="text-[11px] text-slate-400 truncate">Rơi tự do → Ném xiên → Va chạm 1D → Tốc độ phản ứng</div>
+                </div>
+                <span class="text-cyan-400 font-bold shrink-0">→</span>
+              </button>
+              <button onclick="homeStartPathway('11')" class="w-full p-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-left transition flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-emerald-300">Khối 11 • Dao động, Sóng, Điện &amp; Chuẩn độ</div>
+                  <div class="text-[11px] text-slate-400 truncate">Con lắc đơn → Khe Y-âng → Ôm toàn mạch → pH Chuẩn độ</div>
+                </div>
+                <span class="text-emerald-400 font-bold shrink-0">→</span>
+              </button>
+              <button onclick="homeStartPathway('12')" class="w-full p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-left transition flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-amber-300">Khối 12 • Luyện thi Tốt nghiệp THPT</div>
+                  <div class="text-[11px] text-slate-400 truncate">Khí lí tưởng → Faraday → Phóng xạ → Pin Galvani</div>
+                </div>
+                <span class="text-amber-400 font-bold shrink-0">→</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bảng công cụ hỗ trợ tức thì -->
+          <div class="glass-card rounded-2xl p-4 space-y-2.5 text-xs">
+            <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
+              <span class="w-1.5 h-4 rounded-full bg-amber-400"></span>
+              Bộ Công cụ Thông minh V-Lab PRO
+            </h3>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="toggleVoiceControl(true)" class="p-2.5 rounded-xl bg-navy-900 hover:bg-cyan-500/15 border border-slate-800 text-left space-y-1 transition">
+                <div class="font-bold text-cyan-400">🎙️ Giọng nói PRO</div>
+                <div class="text-[10px] text-slate-400">Ra lệnh tiếng Việt &amp; chỉnh thông số (Alt+V)</div>
+              </button>
+              <button onclick="toggleAITutor(true)" class="p-2.5 rounded-xl bg-navy-900 hover:bg-amber-500/15 border border-slate-800 text-left space-y-1 transition">
+                <div class="font-bold text-amber-400">📖 Trợ lý AI V-Lab</div>
+                <div class="text-[10px] text-slate-400">Đọc số liệu thật, giải thích &amp; đố 4 đáp án</div>
+              </button>
+              <button onclick="vlabOpenQuickReport()" class="p-2.5 rounded-xl bg-navy-900 hover:bg-emerald-500/15 border border-slate-800 text-left space-y-1 transition">
+                <div class="font-bold text-emerald-400">📄 Phiếu Báo cáo A4</div>
+                <div class="text-[10px] text-slate-400">Chụp đồ thị, xuất PDF &amp; MS Word (.doc)</div>
+              </button>
+              <button onclick="selectTab('youtube-lab')" class="p-2.5 rounded-xl bg-navy-900 hover:bg-rose-500/15 border border-slate-800 text-left space-y-1 transition">
+                <div class="font-bold text-rose-400">🎬 Video Thực tế</div>
+                <div class="text-[10px] text-slate-400">Xem YouTube / MP4 gắn liền mô phỏng</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thẻ thông tin Dự án Khởi nghiệp 2026 -->
+          <div class="glass-card rounded-2xl p-4 space-y-2 text-xs mt-auto">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-extrabold text-cyan-400">Về Dự án V-Lab 2026</span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-bold">v2026 PRO</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Giải pháp phòng thí nghiệm số an toàn, miễn phí và trực quan dành cho học sinh – giáo viên THPT theo Chương trình GDPT 2018. Khắc phục rào cản thiếu thiết bị, hóa chất độc hại và giúp học sinh tự thực hành mọi lúc trên máy tính lẫn điện thoại.
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-mono text-slate-400">
+              <span class="px-2 py-0.5 rounded bg-navy-900 border border-slate-800">HTML5 Canvas + RK4</span>
+              <span class="px-2 py-0.5 rounded bg-navy-900 border border-slate-800">Three.js WebGL 3D</span>
+              <span class="px-2 py-0.5 rounded bg-navy-900 border border-slate-800">Web Speech API</span>
+              <span class="px-2 py-0.5 rounded bg-navy-900 border border-slate-800">Dual-Engine AI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
       <!-- 1. RƠI TỰ DO (LỚP 10) – BẢN NÂNG CẤP PRO                -->
       <!-- ======================================================= -->
-      <section id="tab-freefall" class="tab-panel grid grid-cols-1 xl:grid-cols-12 gap-4">
+      <section id="tab-freefall" class="tab-panel hidden grid-cols-1 xl:grid-cols-12 gap-4">
         <div class="xl:col-span-5 flex flex-col gap-3">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <div class="glass-card rounded-xl p-2 text-center"><div class="text-[10px] text-slate-400">Thời gian t</div><div id="ff-t" class="font-mono text-sm font-bold text-cyan-400">0.00 s</div></div>
@@ -4652,6 +4965,7 @@
     // 0. CORE STATE, METADATA, NAVIGATION & CANVAS UTILITIES
     // =========================================================================
     const TAB_META = {
+      home:             { grade: 'Trang chủ',title: 'Tổng quan V-Lab 2026',                   formula: '22 Phân hệ • Lý & Hóa THPT' },
       curriculum:       { grade: 'SGK 2026', title: 'Trọn bộ Vật lí THPT 2026 (27 bài)',      formula: 'Lớp 10 • 11 • 12' },
       freefall:         { grade: 'Lớp 10',   title: '1. Rơi tự do & Ống Newton',              formula: 's = ½gt² • v = gt' },
       projectile:       { grade: 'Lớp 10',   title: '2. Ném xiên / Ném ngang',                formula: 'L = v₀²sin(2α)/g • H = v₀²sin²α/(2g)' },
@@ -4676,10 +4990,10 @@
       'youtube-lab':    { grade: 'VIDEO',    title: '20. Kho Video Thí nghiệm YouTube',       formula: 'Thực nghiệm + Mô phỏng' }
     };
 
-    let activeTab = 'freefall';
+    let activeTab = 'home';
     let appInitialized = false;
     let lastLoopTime = performance.now();
-    const visitedTabs = new Set(['freefall']);
+    const visitedTabs = new Set();
 
     function escapeHTML(str) {
       return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -4758,8 +5072,8 @@
     }
 
     function navMarkVisited(tab) {
-      visitedTabs.add(tab);
-      const total = Object.keys(TAB_META).length;
+      if (tab && tab !== 'home') visitedTabs.add(tab);
+      const total = Object.keys(TAB_META).filter(k => k !== 'home').length;
       const pct = Math.round((visitedTabs.size / total) * 100);
       const txt = document.getElementById('nav-progress-txt');
       const bar = document.getElementById('nav-progress-bar');
@@ -17874,6 +18188,7 @@
     };
 
     const VOICE_TAB_CHIPS = {
+      home:             ['Mở rơi tự do', 'Mở phân tử 3D', 'Mở thử thách', 'Mở chuẩn độ', 'Giải thích'],
       freefall:         ['Thả vật', 'Mặt Trăng', 'Ống Newton chân không', 'Độ cao 50', 'Phiếu A4'],
       projectile:       ['Bắn vật', 'Góc 30', 'Góc 60', 'Ném ngang', 'Đặt lại'],
       collision:        ['Bắt đầu', 'Đàn hồi', 'Va chạm mềm', 'Đặt lại'],
@@ -18035,6 +18350,11 @@
 
     function voiceStartActiveExp() {
       switch (activeTab) {
+        case 'home': {
+          const totStars = Object.values(chState.stars).reduce((a, b) => a + b, 0);
+          details = `Trang chủ V-Lab 2026 • Đã khám phá ${visitedTabs.size}/22 phân hệ • SGK: ${currState.viewed.size}/27 Lý, ${chemState.viewed.size}/18 Hóa • Thử thách: ${totStars}/18★ (${chState.xp} XP).`;
+          break;
+        }
         case 'freefall': ffStart(); return 'Đã thả vật rơi tự do';
         case 'projectile': pjLaunch(); return 'Đã bắn vật chuyển động parabol';
         case 'collision': if (!col.running) colToggle(); return 'Đã chạy thí nghiệm va chạm';
@@ -18139,7 +18459,8 @@
         toggleAITutor(true); askAITutor('analyze'); voiceReply('Trợ lý AI đang phân tích số liệu trực tiếp'); return;
       }
 
-      // 2. Điều hướng sang toàn bộ 22 phân hệ (Ưu tiên cụm từ rõ ràng)
+      // 2. Điều hướng sang Trang chủ & toàn bộ 22 phân hệ (Ưu tiên cụm từ rõ ràng)
+      if (norm.includes('trang chu') || norm.includes('man hinh chinh') || norm.includes('tong quan')) { goTab('home', 'Trang chủ V-Lab 2026'); return; }
       if (norm.includes('thu vien vat li') || norm.includes('sach giao khoa ly') || norm.includes('chuong trinh vat li')) { goTab('curriculum', 'Thư viện Vật lí THPT 2026'); return; }
       if (norm.includes('thu vien hoa') || norm.includes('sach giao khoa hoa') || norm.includes('chuong trinh hoa')) { goTab('chem-curriculum', 'Thư viện Hóa học THPT 2026'); return; }
       if (norm.includes('youtube') || norm.includes('kho video') || norm.includes('xem video')) { goTab('youtube-lab', 'Kho Video Thí nghiệm YouTube'); return; }
@@ -18323,6 +18644,15 @@
 
     // Kho tri thức sư phạm chuyên sâu cho toàn bộ 22 phân hệ (giải thích, thử nghiệm, công thức, chip câu hỏi & quiz tương tác)
     const AI_KNOWLEDGE = {
+      home: {
+        simple: 'Trang chủ V-Lab 2026 là trung tâm điều phối toàn bộ 22 phân hệ Vật lí & Hóa học THPT (10–11–12), giúp bạn theo dõi tiến độ học, tìm nhanh thí nghiệm và mở ngay các công cụ AI Vision, Studio 3D và Thử thách 18★.',
+        suggest: '1. Nếu mới bắt đầu, hãy thử **1. Rơi tự do & Ống Newton** (chế độ Chân không vs Không khí).\n2. Trải nghiệm công nghệ nổi bật tại **18. Studio Phân tử & 118 Nguyên tử 3D** hoặc **19. Thử thách 18★**.\n3. Bấm phím **Alt+V** để thử điều khiển cả phòng lab bằng giọng nói tiếng Việt!',
+        formula: 'Hệ sinh thái gồm **16 thí nghiệm định lượng PRO** + **2 Thư viện SGK (27 Lý & 18 Hóa)** + **Studio 3D** + **AI Vision** + **Phiếu Báo cáo A4/Word**.',
+        chips: ['Nên bắt đầu từ thí nghiệm nào?', 'V-Lab 2026 có những tính năng AI nào?'],
+        quizzes: [
+          { q: 'V-Lab 2026 tích hợp bao nhiêu phân hệ thí nghiệm & học tập tương tác?', opts: ['10 phân hệ cơ bản', '15 phân hệ chỉ môn Vật lí', '22 phân hệ Vật lí – Hóa học – 3D – AI – Thử thách', '5 video mẫu'], ans: 2, exp: 'V-Lab 2026 gồm đủ 22 phân hệ từ Lớp 10, 11, 12, Đại học đến Hóa học, Studio 3D, AI Vision, Thử thách 18★ và Kho Video!' }
+        ]
+      },
       freefall: {
         simple: 'Khi không có sức cản không khí, Trái Đất hút vật nặng mạnh hơn đúng tỉ lệ với khối lượng lớn hơn của nó, nhưng vật nặng lại có quán tính lớn hơn y hệt như vậy ⇒ cả hai triệt tiêu nhau nên bi sắt và lông vũ rơi nhanh y hệt nhau với cùng gia tốc g!',
         suggest: '1. Bấm **Ống Newton (Chân không)** rồi chuyển sang **Ống Newton (Có không khí)** để thấy sự khác biệt giữa bi sắt và lông vũ.\n2. So sánh thả ở **Trái Đất (9.81)** và **Mặt Trăng (1.62)** ở cùng độ cao h = 30 m: thời gian rơi tăng hơn 2.4 lần!',
@@ -19328,6 +19658,7 @@
       try { chInit(); } catch (e) {}
       try { ytInit(); } catch (e) {}
       try { navMarkVisited(activeTab); } catch (e) {}
+      try { vlabSyncHeroBanner(activeTab); homeRefreshDashboard(); } catch (e) {}
       updateAITutorContextUI();
       lastLoopTime = performance.now();
       requestAnimationFrame(mainLoop);
@@ -19347,6 +19678,7 @@
     // ĐỒNG BỘ HERO BANNER & NÚT BÁO CÁO A4 / CSV TRÊN TOPBAR (KHÔNG ĐỔI LOGIC GỐC)
     // =========================================================================
     const VLAB_HERO_DESCS = {
+      home:              'Trung tâm tổng quan Phòng thí nghiệm ảo Vật lí & Hóa học THPT 2026 tích hợp AI, 3D và điều khiển giọng nói.',
       curriculum:        'Hệ thống đầy đủ 27 bài học Vật lí THPT (10 – 11 – 12) với kiến thức 5 phần, thí nghiệm minh họa và trắc nghiệm nhanh.',
       freefall:          'Quan sát bi thép và lông vũ rơi trong các môi trường hành tinh và ống chân không Newton.',
       projectile:        'Khảo sát quỹ đạo parabol, tầm bay xa cực đại và so sánh các góc ném phụ nhau trong chuyển động ném xiên & ném ngang.',
@@ -19366,18 +19698,127 @@
       'chem-titration':  'Thực hành chuẩn độ dung dịch Acid mạnh / yếu bằng NaOH trên buret và quan sát đường cong pH – V.',
       'chem-kinetics':   'Khảo sát ảnh hưởng của nhiệt độ, nồng độ và chất xúc tác đến tốc độ phản ứng theo thuyết va chạm hiệu quả.',
       'chem-electrochem':'Mô phỏng hoạt động của pin điện hóa Galvani, dòng electron, suất điện động chuẩn và vai trò cầu muối.',
-      'chem-3d':         'Xoay 360° quan sát mô hình không gian 3D của 14 phân tử và 16 nguyên tử hóa học bằng Three.js.',
-      challenges:        'Chinh phục 3 nhiệm vụ thực hành Vật lý – Hóa học để tích lũy đủ 9 ★ và điểm kinh nghiệm XP.',
+      'chem-3d':         'Xoay 360° quan sát mô hình không gian 3D của 45 phân tử VSEPR và 118 nguyên tử/ion/đồng vị hóa học bằng Three.js.',
+      challenges:        'Chinh phục 6 nhiệm vụ thực hành Vật lý – Hóa học để tích lũy đủ 18 ★, chuỗi Streak và điểm kinh nghiệm XP.',
       'youtube-lab':     'Xem video thí nghiệm thực tế trực tiếp và chuyển nhanh sang phòng mô phỏng tương ứng để kiểm chứng.'
     };
 
     function vlabSyncHeroBanner(tab) {
+      const heroCard = document.getElementById('vlab-hero-card');
+      if (heroCard) heroCard.classList.toggle('hidden', tab === 'home');
       const meta = TAB_META[tab];
       if (!meta) return;
       const tEl = document.getElementById('vlab-hero-title');
       const dEl = document.getElementById('vlab-hero-desc');
       if (tEl) tEl.textContent = meta.title.toUpperCase();
       if (dEl) dEl.textContent = VLAB_HERO_DESCS[tab] || 'Phòng thí nghiệm mô phỏng trực quan V-Lab 2026.';
+      if (tab === 'home' && typeof homeRefreshDashboard === 'function') homeRefreshDashboard();
+    }
+
+    // =========================================================================
+    // TRANG CHỦ TỔNG QUAN (HOME DASHBOARD ENGINE)
+    // =========================================================================
+    const HOME_CATALOG = [
+      { id: 'freefall',         cat: 'p10',     icon: '🪂', badge: 'Lớp 10',   color: 'cyan',    desc: 'Bi thép, lông vũ, Ống Newton chân không & bảng số liệu tự động.' },
+      { id: 'projectile',       cat: 'p10',     icon: '🎯', badge: 'Lớp 10',   color: 'cyan',    desc: 'Quỹ đạo parabol, góc phụ 30°–60°, ném ngang & vectơ vận tốc.' },
+      { id: 'collision',        cat: 'p10',     icon: '💥', badge: 'Lớp 10',   color: 'cyan',    desc: 'Va chạm đàn hồi/mềm 1D, tâm khối COM & bảo toàn động lượng.' },
+      { id: 'pendulum',         cat: 'p11',     icon: '🕰️', badge: 'Lớp 11',   color: 'emerald', desc: 'Bộ giải RK4, kéo-thả trực tiếp, cổng quang đo g & giản đồ pha.' },
+      { id: 'young',            cat: 'p11',     icon: '🌈', badge: 'Lớp 11',   color: 'emerald', desc: 'Sóng Huygens 2D, trùng vân 2 bức xạ, ánh sáng trắng & chiết suất n.' },
+      { id: 'ohm',              cat: 'p11',     icon: '⚡', badge: 'Lớp 11',   color: 'emerald', desc: 'Mạch nối tiếp/song song/hỗn hợp, đo E–r hồi quy & công suất P max.' },
+      { id: 'gas',              cat: 'p12',     icon: '🌡️', badge: 'Lớp 12',   color: 'amber',   desc: 'Kéo piston trực tiếp, 3 đẳng quá trình, pV=nRT & phổ Maxwell.' },
+      { id: 'faraday',          cat: 'p12',     icon: '🧲', badge: 'Lớp 12',   color: 'amber',   desc: 'Kéo nam châm xuyên ống dây, định luật Lenz & máy phát điện AC.' },
+      { id: 'decay',            cat: 'p12',     icon: '☢️', badge: 'Lớp 12',   color: 'amber',   desc: '4 đồng vị α/β/γ, tấm chắn đâm xuyên, ống đếm Geiger & ln(N/N₀).' },
+      { id: 'resonance',        cat: 'uni',     icon: '📈', badge: 'Đại học',  color: 'rose',    desc: 'Lò xo giảm chấn RK4, quét tần số ω, cộng hưởng & độ trễ pha φ.' },
+      { id: 'photoelectric',    cat: 'uni',     icon: '💡', badge: 'Đại học',  color: 'rose',    desc: 'Ống quang điện chân không, vạch đèn Hg & đo hằng số Planck h.' },
+      { id: 'michelson',        cat: 'uni',     icon: '🔬', badge: 'Đại học',  color: 'rose',    desc: 'Kéo gương M₂ đếm vân Haidinger, đo λ & buồng khí đo chiết suất n.' },
+      { id: 'lorentz',          cat: 'uni',     icon: '🌀', badge: 'Đại học',  color: 'rose',    desc: 'Khối phổ kế tách chùm đồng vị ¹²C/¹⁴C, ²³⁵U/²³⁸U & bán kính R.' },
+      { id: 'chem-titration',   cat: 'chem',    icon: '🧪', badge: 'Hóa 11',   color: 'teal',    desc: 'Buret nhỏ giọt pH, 4 acid, 4 chỉ thị, đạo hàm dpH/dV & mẫu ẩn.' },
+      { id: 'chem-kinetics',    cat: 'chem',    icon: '⚗️', badge: 'Hóa 10',   color: 'teal',    desc: '5 yếu tố tốc độ phản ứng, dị thể bột mịn, xúc tác Eₐ & phổ E.' },
+      { id: 'chem-electrochem', cat: 'chem',    icon: '🔋', badge: 'Hóa 12',   color: 'teal',    desc: 'Ghép tự do 6 kim loại, phương trình Nernst, cầu muối & phóng điện.' },
+      { id: 'chem-3d',          cat: 'special', icon: '⚛️', badge: '3D PRO',   color: 'fuchsia', desc: '45 phân tử VSEPR có cặp e tự do + 118 nguyên tố tạo Ion & Đồng vị.' },
+      { id: 'challenges',       cat: 'special', icon: '🏆', badge: 'GAME 18★', color: 'amber',   desc: '6 thử thách thực hành Lý – Hóa chấm sao, XP, chuỗi Streak & âm thanh.' },
+      { id: 'aivision',         cat: 'special', icon: '🎥', badge: 'CORE AI',  color: 'violet',  desc: 'Computer Vision bám vật thể video/camera, hồi quy & xuất báo cáo.' },
+      { id: 'curriculum',       cat: 'special', icon: '📘', badge: 'SGK Lý',   color: 'sky',     desc: 'Trọn bộ 27 bài Vật lí THPT 2026: 5 phần kiến thức + mô phỏng riêng.' },
+      { id: 'chem-curriculum',  cat: 'special', icon: '📗', badge: 'SGK Hóa',  color: 'teal',    desc: 'Trọn bộ 18 bài Hóa học THPT 2026: 5 phần kiến thức + thí nghiệm riêng.' },
+      { id: 'youtube-lab',      cat: 'special', icon: '🎬', badge: 'VIDEO',    color: 'rose',    desc: 'Kho video thí nghiệm YouTube & phát MP4 gắn liền mô phỏng tương ứng.' }
+    ];
+
+    let homeCat = 'all';
+
+    function homeSetCat(cat) {
+      homeCat = cat;
+      document.querySelectorAll('.home-cat-btn').forEach(b => {
+        const active = b.id === 'home-cat-' + cat;
+        b.className = active
+          ? 'home-cat-btn px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 font-bold transition'
+          : 'home-cat-btn px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 font-semibold transition';
+      });
+      homeRenderGrid();
+    }
+
+    function homeRenderGrid() {
+      const grid = document.getElementById('home-modules-grid');
+      const cntEl = document.getElementById('home-grid-count');
+      if (!grid) return;
+      const q = navNormalizeVN(document.getElementById('home-search')?.value || '').trim();
+      const filtered = HOME_CATALOG.filter(item => {
+        if (homeCat !== 'all' && item.cat !== homeCat) return false;
+        if (!q) return true;
+        const meta = TAB_META[item.id] || {};
+        const hay = navNormalizeVN(`${item.badge} ${meta.title || ''} ${meta.formula || ''} ${item.desc}`);
+        return hay.includes(q);
+      });
+      if (cntEl) cntEl.textContent = `${filtered.length} phân hệ`;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="sm:col-span-2 py-8 text-center text-xs text-slate-400">Không tìm thấy phân hệ phù hợp với từ khóa "<strong>${escapeHTML(q)}</strong>".</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(item => {
+        const meta = TAB_META[item.id] || { title: item.id, formula: '' };
+        const done = visitedTabs.has(item.id);
+        return `
+          <button onclick="selectTab('${item.id}')" class="vlab-home-card rounded-xl p-3 text-left flex flex-col justify-between gap-2">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="text-base leading-none">${item.icon}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-${item.color}-500/15 text-${item.color}-300 border border-${item.color}-500/35 font-mono text-[10px] font-bold">${item.badge}</span>
+                </span>
+                ${done
+                  ? '<span class="px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-mono text-[9px] font-bold">✓ Đã xem</span>'
+                  : '<span class="text-[10px] text-slate-400 font-semibold">Mở →</span>'}
+              </div>
+              <div class="font-bold text-xs sm:text-[13px] text-white leading-snug">${escapeHTML(meta.title)}</div>
+              <p class="text-[11px] text-slate-400 leading-snug line-clamp-2">${escapeHTML(item.desc)}</p>
+            </div>
+            <div class="pt-1 border-t border-slate-800/70 font-mono text-[10px] text-cyan-400 truncate">${escapeHTML(meta.formula)}</div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function homeRefreshDashboard() {
+      const total = Object.keys(TAB_META).filter(k => k !== 'home').length;
+      const pct = Math.round((visitedTabs.size / total) * 100);
+      const setT = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setT('home-kpi-visited', `${visitedTabs.size} / ${total} (${pct}%)`);
+      const bar = document.getElementById('home-kpi-visited-bar');
+      if (bar) bar.style.width = `${pct}%`;
+      const pViewed = typeof currState !== 'undefined' ? currState.viewed.size : 1;
+      const cViewed = typeof chemState !== 'undefined' ? chemState.viewed.size : 1;
+      setT('home-kpi-sgk', `${pViewed}/27 Lý • ${cViewed}/18 Hóa`);
+      const totStars = typeof chState !== 'undefined' ? Object.values(chState.stars).reduce((a, b) => a + b, 0) : 0;
+      const xp = typeof chState !== 'undefined' ? chState.xp : 0;
+      setT('home-kpi-stars', `${totStars} / 18 ★ • ${xp} XP`);
+      const rk = document.getElementById('ch-rank-title')?.textContent || 'Tập sự STEM';
+      setT('home-kpi-rank', `Danh hiệu: ${rk}`);
+      homeRenderGrid();
+    }
+
+    function homeStartPathway(grade) {
+      if (grade === '10') { selectTab('freefall'); showToast('🚀 Bắt đầu Lộ trình Khối 10: Rơi tự do & Ống Newton!', 'success'); }
+      else if (grade === '11') { selectTab('pendulum'); showToast('🚀 Bắt đầu Lộ trình Khối 11: Con lắc đơn & DĐĐH!', 'success'); }
+      else { selectTab('gas'); showToast('🚀 Bắt đầu Lộ trình Khối 12: Khí lí tưởng (pV = nRT)!', 'success'); }
     }
 
     const _origSelectTab = selectTab;
